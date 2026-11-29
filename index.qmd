@@ -70,12 +70,12 @@ latest_period <- setNames(framework$latest_period, framework$indicator_id)
 ```{r}
 #| label: hero
 # Decorative stripes: BC rental vacancy rate by year, one stripe per year,
-# warm below the 3% reference and cool above it (blue-red diverging, grey midpoint)
+# tomato below the 3% reference and teal above it (ink midpoint)
 bc_vac_all <- long |> filter(geo_uid == "59", indicator_id == "VAC", !is.na(value)) |> arrange(year)
 stripe_col <- function(v) {
   d <- pmax(-1, pmin(1, (v - 3) / 2.5))
-  if (d < 0) grDevices::rgb(grDevices::colorRamp(c("#f0efec", "#c4453a"))(-d), maxColorValue = 255)
-  else       grDevices::rgb(grDevices::colorRamp(c("#f0efec", "#2a6db0"))(d),  maxColorValue = 255)
+  if (d < 0) grDevices::rgb(grDevices::colorRamp(c("#2b2b2b", "#FF5A36"))(-d), maxColorValue = 255)
+  else       grDevices::rgb(grDevices::colorRamp(c("#2b2b2b", "#00C3AC"))(d),  maxColorValue = 255)
 }
 n_yr <- nrow(bc_vac_all)
 stripes <- paste(sprintf(
@@ -109,7 +109,7 @@ div(class = "hero",
     )
   ),
   div(class = "hero-note", sprintf(
-    "Background: BC rental vacancy rate, %d to %d, one stripe per year. Red = below the 3%% reference, blue = above.",
+    "Background: BC rental vacancy rate, %d to %d, one stripe per year. Red = below the 3%% reference, teal = above.",
     min(bc_vac_all$year), max(bc_vac_all$year))),
   div(class = "hero-disclaimer",
       "Built by Emma Branch from public data. Not affiliated with, produced for, or endorsed by BC Housing or the Government of British Columbia. Thresholds are illustrative; see About.")

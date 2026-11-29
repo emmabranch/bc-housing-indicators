@@ -1,6 +1,6 @@
 /* reports/report_card.css: one- to two-page municipal report card */
 @import url('https://fonts.bunny.net/css?family=bricolage-grotesque:400,700,800|space-mono:400,700&display=swap');
-:root { --ink: #111111; --ink-2: #5A544A; --hair: #DCD4C4; --accent: #3b3fc4; }
+:root { --ink: #111111; --ink-2: #5A544A; --hair: #DCD4C4; --accent: #006C5F; }
 body { color: var(--ink); font-size: 0.92rem; background: #F3EEE3;
        font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
        padding-top: 56px; }
@@ -17,14 +17,14 @@ h1, h2, .rc-title { font-weight: 800; letter-spacing: -0.03em; }
 .rc-nav-brand { font-weight: 800 !important; color: #ffffff !important;
                 font-size: 1.05rem !important; white-space: nowrap; }
 .rc-nav-links { display: flex; gap: 1.1rem; flex-wrap: nowrap; overflow-x: auto; }
-.rc-jump { margin-left: auto; color: #aab0ff; font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.rc-jump { margin-left: auto; color: #00C3AC; font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .rc-jump select { background: #13324a; color: #ffffff; border: 1px solid #3a5a74; border-radius: 8px;
                   padding: 3px 8px; font-size: 0.82rem; max-width: 210px; }
 @media (max-width: 900px) { .rc-nav-links { display: none; } }
 #title-block-header { display: none; }          /* custom header used instead */
 main { max-width: 900px; }
 h2 { font-size: 1.15rem; color: var(--accent); border-bottom: none; margin-top: 1.4rem; padding-bottom: 0.55rem;
-     background: linear-gradient(90deg, #3b3fc4, #7b80f2) no-repeat left bottom / 44px 4px; }
+     background: linear-gradient(90deg, #006C5F, #B8B4FD) no-repeat left bottom / 44px 4px; }
 
 .rc-header { padding-top: 4px; }
 .rc-kicker { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); }
@@ -93,7 +93,7 @@ h2 { font-size: 1.15rem; color: var(--accent); border-bottom: none; margin-top: 
 
 /* ---------- Portfolio edition of the Flash sheet look (November 2026) ----------
    Kept last so it wins: paper navbar with an ink underline, the report on a
-   white card with an ink outline, square corners, and indigo accents. */
+   white card with an ink outline, square corners, and teal accents. */
 main.content { border: 3px solid #111111; border-radius: 0; box-shadow: 8px 8px 0 #111111; }
 .rc-nav { background: #F3EEE3; border-bottom: 3px solid #111111; box-shadow: none; }
 .rc-nav a { color: #111111; font-weight: 700; }
@@ -101,9 +101,9 @@ main.content { border: 3px solid #111111; border-radius: 0; box-shadow: 8px 8px 
 .rc-nav-brand { color: #111111 !important; letter-spacing: -0.02em; }
 .rc-jump { color: #111111; }
 .rc-jump select { background: #ffffff; color: #111111; border: 2px solid #111111; border-radius: 0; }
-h2 { color: #111111; background: linear-gradient(#3b3fc4, #3b3fc4) no-repeat left bottom / 56px 6px; }
+h2 { color: #111111; background: linear-gradient(#006C5F, #006C5F) no-repeat left bottom / 56px 6px; }
 .rc-kicker, .rc-unit { font-family: "Space Mono", monospace; }
-.rc-disclaimer { background: #ffffff; border: 2px solid #111111; border-left: 8px solid #3b3fc4; }
+.rc-disclaimer { background: #ffffff; border: 2px solid #111111; border-left: 8px solid #006C5F; }
 .rc-fig { border: 2px solid #111111; border-radius: 0; background: #ffffff; box-shadow: 3px 3px 0 #111111; }
 .rc-fig-n { font-weight: 800; letter-spacing: -0.03em; }
 .chip { border-radius: 0; border: 1.5px solid #111111; }

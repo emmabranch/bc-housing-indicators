@@ -1,7 +1,7 @@
 /*-- scss:defaults --*/
 /* BC housing indicators dashboard: the portfolio's "Flash sheet" look
    (paper, ink outlines, hard shadows, Bricolage Grotesque and Space Mono),
-   with this project's indigo as the accent. The dashboard has its own layout,
+   with this project's teal as the accent. The dashboard has its own layout,
    so it does not use the shared brand.scss; fonts load in index.qmd's header. */
 $web-font-path: false;
 $primary:    #2340FF;
@@ -38,7 +38,7 @@ body.quarto-dashboard { padding-top: 50px; }
 html { scroll-padding-top: 64px; }
 #quarto-dashboard-header .navbar-title, .navbar-title { font-weight: 800 !important; letter-spacing: -0.02em; }
 .navbar .nav-link { font-weight: 700; color: #111111; }
-.navbar .nav-link.active { box-shadow: inset 0 -5px 0 #3b3fc4; }
+.navbar .nav-link.active { box-shadow: inset 0 -5px 0 #006C5F; }
 #quarto-dashboard-header .navbar-title-text, #quarto-dashboard-header .navbar-title-text a { font-weight: 800; letter-spacing: -0.02em; color: #111111; }
 /* Author name next to the title: a little gap and a thin divider, in Space Mono */
 #quarto-dashboard-header .navbar-author {
@@ -63,7 +63,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #2340FF; outline-offs
 }
 .card-header {
   /* short, thick bar in the project colour under each card title */
-  background: linear-gradient(#3b3fc4, #3b3fc4) no-repeat left 1rem bottom 0.25rem / 56px 6px;
+  background: linear-gradient(#006C5F, #006C5F) no-repeat left 1rem bottom 0.25rem / 56px 6px;
   padding-bottom: 0.85rem;
   border-bottom: none;
   font-weight: 800;

@@ -72,7 +72,7 @@ svg_sparkline <- function(years, values, width = 120, height = 30, ref = NULL,
   tip <- sprintf("%s %d: %s; %d: %s", label, min(years), value_fmt(values[1]),
                  max(years), value_fmt(values[length(values)]))
   HTML(sprintf(
-    '<svg width="%d" height="%d" role="img" aria-label="%s"><title>%s</title>%s<polyline fill="none" stroke="#3b3fc4" stroke-width="2" stroke-linejoin="round" points="%s"/><circle cx="%.1f" cy="%.1f" r="3" fill="#3b3fc4"/></svg>',
+    '<svg width="%d" height="%d" role="img" aria-label="%s"><title>%s</title>%s<polyline fill="none" stroke="#006C5F" stroke-width="2" stroke-linejoin="round" points="%s"/><circle cx="%.1f" cy="%.1f" r="3" fill="#006C5F"/></svg>',
     width, height, tip, tip, ref_line, pts,
     sx(years[length(years)]), sy(values[length(values)])))
 }
@@ -97,10 +97,10 @@ svg_linechart <- function(years, values, width = 560, height = 220, ref = NULL,
     ml, width - mr, sy(ref), sy(ref), ml + 4, sy(ref) - 5, ref_label) else ""
   pts <- paste(sprintf("%.1f,%.1f", sx(years), sy(values)), collapse = " ")
   dots <- paste(sprintf(
-    '<circle cx="%.1f" cy="%.1f" r="7" fill="transparent"><title>%d: %s</title></circle><circle cx="%.1f" cy="%.1f" r="2.5" fill="#3b3fc4" pointer-events="none"/>',
+    '<circle cx="%.1f" cy="%.1f" r="7" fill="transparent"><title>%d: %s</title></circle><circle cx="%.1f" cy="%.1f" r="2.5" fill="#006C5F" pointer-events="none"/>',
     sx(years), sy(values), years, sapply(values, value_fmt), sx(years), sy(values)), collapse = "")
   HTML(sprintf(
-    '<svg viewBox="0 0 %d %d" width="100%%" role="img" aria-label="%s">%s%s%s<polyline fill="none" stroke="#3b3fc4" stroke-width="2" stroke-linejoin="round" points="%s"/>%s</svg>',
+    '<svg viewBox="0 0 %d %d" width="100%%" role="img" aria-label="%s">%s%s%s<polyline fill="none" stroke="#006C5F" stroke-width="2" stroke-linejoin="round" points="%s"/>%s</svg>',
     width, height, y_label, grid, xlab, ref_svg, pts, dots))
 }
 
