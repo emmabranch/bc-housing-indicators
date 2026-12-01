@@ -95,3 +95,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #2340FF; outline-offs
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Header bar: same size and rule as the other portfolio sites and Source to Sea Data */
+#quarto-dashboard-header .navbar { min-height: 78px; border-bottom: 3px solid #111111; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+#quarto-dashboard-header .navbar-logo, .navbar-logo { max-height: 48px !important; height: 48px; }
