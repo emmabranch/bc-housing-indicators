@@ -324,6 +324,250 @@ m |>
   setView(lng = -123.0, lat = 49.6, zoom = 7)
 ```
 
+# Robustness
+
+```{r}
+#| label: robust-setup
+gap     <- read_csv("data/robust_tenure_gap.csv", col_types = cols(geo_uid = "c", .default = col_guess()))
+funnel  <- read_csv("data/robust_funnel.csv",     col_types = cols(geo_uid = "c", .default = col_guess()))
+thresh  <- read_csv("data/robust_thresholds.csv", col_types = cols(geo_uid = "c", .default = col_guess()))
+
+teal <- "#006C5F"; teal_light <- "#00C3AC"; ink <- "#111111"; grey <- "#5A544A"; paper <- "#F3EEE3"
+theme_robust <- function() {
+  theme_minimal(base_size = 12) +
+    theme(plot.background = element_rect(fill = "white", colour = NA),
+          panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ece9e1"),
+          axis.text = element_text(colour = grey),
+          axis.title = element_text(colour = grey),
+          strip.text = element_text(face = "bold", hjust = 0, size = 12),
+          legend.position = "top", legend.justification = "left",
+          plot.caption = element_text(colour = grey, hjust = 0))
+}
+fmt1 <- function(x) formatC(x, format = "f", digits = 1)
+
+g21 <- gap |> filter(year == 2021, geo_uid != "59")
+g16 <- gap |> filter(year == 2016, geo_uid != "59")
+bc21 <- gap |> filter(year == 2021, geo_uid == "59")
+bc16 <- gap |> filter(year == 2016, geo_uid == "59")
+narrowed <- g21 |> select(geo_uid, rd21 = rate_diff) |>
+  inner_join(g16 |> select(geo_uid, rd16 = rate_diff), by = "geo_uid")
+n_narrowed <- sum(narrowed$rd21 < narrowed$rd16)
+
+nongreen <- funnel |> filter(status %in% c("Amber", "Red"))
+within_nongreen <- nongreen |> filter(zone == "Within 95% limits")
+n_stable <- sum(thresh$stable); n_rated <- nrow(thresh)
+```
+
+## Row {height="auto"}
+
+::: {.card title="How solid is the scorecard?"}
+
+A scorecard turns numbers into colours, which makes it easy to read and easy to over-read. This page runs three checks:
+
+1. **Tenure inequality.** The rate difference and rate ratio for core housing need, renters compared with owners, in each municipality.
+2. **Statistical significance.** A funnel plot showing which municipalities' rates differ significantly from the BC rate, allowing for sampling variability in the census.
+3. **Sensitivity analysis.** Which ratings change if the illustrative red, amber, and green cut-offs are made a little stricter or looser.
+
+The checks use the same data as the rest of the dashboard. Code: `R/08_robustness.R`.
+
+:::
+
+## Row {height="auto"}
+
+```{r}
+#| title: "1. Tenure inequality: core housing need, renters and owners, 2021"
+#| fig-height: 9.5
+#| fig-width: 9
+plot_gap <- g21 |>
+  mutate(municipality = fct_reorder(municipality, rate_ratio))
+ggplot(plot_gap, aes(y = municipality)) +
+  geom_vline(xintercept = bc21$pct_Owner,  colour = grey, linetype = "dashed", linewidth = 0.4) +
+  geom_vline(xintercept = bc21$pct_Renter, colour = teal, linetype = "dashed", linewidth = 0.4) +
+  geom_segment(aes(x = pct_Owner, xend = pct_Renter, yend = municipality), colour = "#d8d2c4", linewidth = 1.6) +
+  geom_point(aes(x = pct_Owner,  shape = "Owners"),  size = 3, fill = "white", colour = ink, stroke = 1) +
+  geom_point(aes(x = pct_Renter, shape = "Renters"), size = 3, fill = teal, colour = ink, stroke = 1) +
+  geom_text(aes(x = 41, label = sprintf("%s×", fmt1(rate_ratio))), hjust = 0, size = 3.4, colour = ink) +
+  scale_shape_manual(NULL, values = c(Owners = 21, Renters = 21),
+                     guide = guide_legend(override.aes = list(fill = c("white", teal)))) +
+  scale_x_continuous("Households in core housing need (%)", limits = c(0, 45),
+                     breaks = seq(0, 40, 10), expand = expansion(mult = c(0, 0.02))) +
+  scale_y_discrete(NULL) +
+  labs(caption = sprintf("Dashed lines: BC owners %s%%, BC renters %s%%. Numbers at right: rate ratio (renters' rate ÷ owners' rate), which sets the order.\nSource: Statistics Canada, Census of Population 2021, Table 98-10-0259-01.",
+                         fmt1(bc21$pct_Owner), fmt1(bc21$pct_Renter))) +
+  theme_robust() +
+  theme(panel.grid.major.y = element_blank())
+```
+
+```{r}
+#| title: What this shows
+lo <- g21 |> slice_min(rate_ratio, n = 1); hi <- g21 |> slice_max(rate_ratio, n = 1)
+div(class = "robust-notes",
+  tags$ul(
+    tags$li(sprintf("In 2021, renters were more likely than owners to be in core housing need in all %d municipalities.", nrow(g21))),
+    tags$li(sprintf("The ratio ranged from %s× in %s to %s× in %s. For BC as a whole it was %s× (renters %s%%, owners %s%%).",
+                    fmt1(lo$rate_ratio), lo$municipality, fmt1(hi$rate_ratio), hi$municipality,
+                    fmt1(bc21$rate_ratio), fmt1(bc21$pct_Renter), fmt1(bc21$pct_Owner))),
+    tags$li("A high ratio can come from a high renter rate, a low owner rate, or both. The chart shows both rates so the ratio is not read on its own."),
+    tags$li(sprintf("The gap in percentage points narrowed between 2016 and 2021 in %d of %d municipalities (BC: %s points in 2016, %s in 2021). 2020 incomes, used by the 2021 Census, included temporary pandemic benefits, which likely lowered measured need, especially for renters. So this narrowing may not last.",
+                    n_narrowed, nrow(narrowed), fmt1(bc16$rate_diff), fmt1(bc21$rate_diff)))
+  ),
+  p(class = "muted small",
+    "Rate difference = renters' rate minus owners' rate, in percentage points. Rate ratio = renters' rate divided by owners' rate. Approximate 95% confidence intervals for both are in the table below.")
+)
+```
+
+## Row {height="auto"}
+
+```{r}
+#| title: Rate difference and rate ratio by municipality, 2021
+div(class = "robust-notes",
+  reactable(
+    g21 |> select(municipality, pct_Owner, pct_Renter, rate_diff, rate_diff_lo, rate_diff_hi,
+                  rate_ratio, rate_ratio_lo, rate_ratio_hi) |>
+      arrange(desc(rate_ratio)) |>
+      mutate(rd = sprintf("%s (%s to %s)", fmt1(rate_diff), fmt1(rate_diff_lo), fmt1(rate_diff_hi)),
+             rr = sprintf("%s (%s to %s)", fmt1(rate_ratio), fmt1(rate_ratio_lo), fmt1(rate_ratio_hi))) |>
+      select(municipality, pct_Owner, pct_Renter, rd, rr),
+    columns = list(
+      municipality = colDef(name = "Municipality", minWidth = 160, style = list(fontWeight = 600)),
+      pct_Owner  = colDef(name = "Owners %",  format = colFormat(digits = 1), align = "right"),
+      pct_Renter = colDef(name = "Renters %", format = colFormat(digits = 1), align = "right"),
+      rd = colDef(name = "Difference, points (95% CI)", minWidth = 150, align = "right"),
+      rr = colDef(name = "Ratio (95% CI)", minWidth = 130, align = "right")
+    ),
+    pagination = FALSE, compact = TRUE, height = 360, searchable = TRUE,
+    theme = reactableTheme(headerStyle = list(fontSize = "0.8rem", color = grey),
+                           cellStyle = list(fontSize = "0.85rem"))
+  )
+)
+```
+
+## Row {height="auto"}
+
+```{r}
+#| title: "2. Statistical significance: funnel plot of core housing need, 2021"
+#| fig-height: 6.5
+#| fig-width: 13
+panel_names <- c(CHN_ALL = "All households", CHN_RENT = "Renter households")
+limits <- funnel |>
+  group_by(indicator_id, bc_pct) |>
+  reframe(n = exp(seq(log(0.8 * min(households_assessed)), log(1.25 * max(households_assessed)),
+                      length.out = 200))) |>
+  mutate(se = sqrt((bc_pct / 100) * (1 - bc_pct / 100) * 3 / n) * 100,   # (1 - 0.25) / 0.25 = 3
+         lo95 = bc_pct - 1.96 * se, hi95 = bc_pct + 1.96 * se,
+         lo998 = bc_pct - 3.09 * se, hi998 = bc_pct + 3.09 * se,
+         panel = panel_names[indicator_id])
+pts <- funnel |> mutate(panel = panel_names[indicator_id],
+                        status = factor(status, levels = c("Green", "Amber", "Red")))
+flag <- pts |> filter(status %in% c("Amber", "Red"), zone == "Within 95% limits")
+
+ggplot(pts, aes(x = households_assessed, y = pct)) +
+  geom_ribbon(data = limits, aes(x = n, ymin = lo998, ymax = hi998), inherit.aes = FALSE, fill = "#ece9e1") +
+  geom_ribbon(data = limits, aes(x = n, ymin = lo95,  ymax = hi95),  inherit.aes = FALSE, fill = "#d8d2c4") +
+  geom_hline(aes(yintercept = bc_pct), colour = ink, linewidth = 0.5) +
+  geom_point(aes(fill = status, shape = status), size = 3, colour = ink, stroke = 0.8) +
+  geom_text(data = flag, aes(label = municipality), size = 3.2, hjust = -0.15, vjust = 0.4, colour = ink) +
+  facet_wrap(~ panel, scales = "free") +
+  scale_x_log10("Households assessed for core housing need (log scale)", labels = scales::comma) +
+  scale_y_continuous("In core housing need (%)") +
+  scale_fill_manual("Scorecard status", values = c(Green = "#00B386", Amber = "#FFD23F", Red = "#A3241A"), drop = FALSE) +
+  scale_shape_manual("Scorecard status", values = c(Green = 21, Amber = 24, Red = 22), drop = FALSE) +
+  labs(caption = "Line: BC rate. Dark band: 95% control limits (two-sided p < 0.05). Light band: 99.8% control limits (p < 0.002). Both approximate.\nLabelled: Amber or Red ratings that are not significantly different from BC (inside the 95% limits).") +
+  theme_robust()
+```
+
+## Row {height="auto"}
+
+```{r}
+#| title: What this shows
+nz <- function(ind, zn = NULL, st = c("Amber", "Red")) {
+  x <- funnel |> filter(indicator_id == ind, status %in% st)
+  if (!is.null(zn)) x <- x |> filter(zone %in% zn)
+  nrow(x)
+}
+in_rent <- within_nongreen |> filter(indicator_id == "CHN_RENT")
+in_all  <- within_nongreen |> filter(indicator_id == "CHN_ALL")
+listify <- function(x) if (length(x) <= 1) x else paste0(paste(head(x, -1), collapse = ", "), ", and ", tail(x, 1))
+div(class = "robust-notes",
+  p("A funnel plot compares each municipality's rate with the BC rate. The control limits narrow as the number of households grows, because rates from fewer households have more sampling variability. A point outside the 95% limits differs significantly from BC at p < 0.05 (two-sided), and outside the 99.8% limits at p < 0.002. With 40 municipalities, about two would fall outside the 95% limits by chance even if every true rate equalled BC's, so the 99.8% limits are the more conservative test."),
+  tags$ul(
+    tags$li(sprintf("All households: %d of %d Amber or Red ratings are outside the 99.8%% limits (p < 0.002)%s.",
+                    nz("CHN_ALL", "Above (99.8% limit)"), nz("CHN_ALL"),
+                    if (nrow(in_all) == 0) ", so all differ significantly from BC" else
+                      paste0(". Not significantly different from BC: ", listify(in_all$municipality)))),
+    tags$li(sprintf("Renter households: %d of %d Amber or Red ratings are not significantly different from BC at the 5%% level: %s. Their difference from BC is compatible with sampling variability, so those ratings are less certain than their colours suggest.",
+                    nrow(in_rent), nz("CHN_RENT"),
+                    listify(sprintf("%s (%s)", in_rent$municipality, in_rent$status)))),
+    tags$li("Most municipalities are outside the limits in one direction or the other. This overdispersion is expected when comparing real places, which differ for reasons beyond sampling, and means most of the scorecard's differences from BC are statistically significant.")
+  ),
+  p(class = "muted small",
+    "Method: Statistics Canada does not publish standard errors for these municipal estimates. The limits assume simple random sampling of 1 in 4 households (the long-form census, verify for 2021) with a finite population correction, so they are approximate. Census counts are also randomly rounded to multiples of 5, which adds a little more variability in small places. The number of households assessed is back-calculated from the published count and percentage.")
+)
+```
+
+## Row {height="auto"}
+
+```{r}
+#| title: "3. Sensitivity analysis: do the ratings depend on the cut-offs?"
+ind_names <- c(HTO_Y1 = "Housing target, Year 1", COMPL_RATE = "Completions per 1,000 households",
+               CHN_ALL = "Core housing need", CHN_RENT = "Renters in core housing need",
+               UNAFF_RENT = "Renters paying 30%+", VAC = "Rental vacancy rate")
+shift_text <- c(HTO_Y1 = "Green 90 / 100 / 110%; Amber 65 / 75 / 85%",
+                COMPL_RATE = "Green 90 / 100 / 110% of BC; Amber 65 / 75 / 85% of BC",
+                CHN_ALL = "Green up to BC −1 / 0 / +1 points; Amber up to BC +1 / +2 / +3",
+                CHN_RENT = "Green up to BC −1 / 0 / +1 points; Amber up to BC +1 / +2 / +3",
+                UNAFF_RENT = "Green up to BC −1 / 0 / +1 points; Amber up to BC +1 / +2 / +3",
+                VAC = "Green 2.5 / 3.0 / 3.5%; Amber 1.5 / 2.0 / 2.5%")
+summ <- thresh |> group_by(indicator_id) |>
+  summarise(rated = n(), stable = sum(stable), .groups = "drop") |>
+  mutate(indicator = ind_names[indicator_id], shifts = shift_text[indicator_id],
+         pct = round(100 * stable / rated)) |>
+  arrange(match(indicator_id, names(ind_names)))
+
+div(class = "robust-notes",
+  p(HTML(sprintf("Each cut-off was moved one step looser and one step stricter (the default is in the middle of each range below). <strong>%d of %d ratings (%d%%) stay the same colour</strong> under all three versions. The rest sit close to a cut-off, so their colour depends on where the line is drawn.",
+                 n_stable, n_rated, round(100 * n_stable / n_rated)))),
+  reactable(summ |> select(indicator, shifts, stable, rated, pct),
+    columns = list(
+      indicator = colDef(name = "Indicator", minWidth = 190, style = list(fontWeight = 600)),
+      shifts = colDef(name = "Cut-offs tested (looser / default / stricter)", minWidth = 300),
+      stable = colDef(name = "Same colour", align = "right"),
+      rated  = colDef(name = "Rated", align = "right"),
+      pct    = colDef(name = "% same", align = "right", cell = function(v) paste0(v, "%"))
+    ),
+    pagination = FALSE, compact = TRUE,
+    theme = reactableTheme(headerStyle = list(fontSize = "0.8rem", color = grey),
+                           cellStyle = list(fontSize = "0.85rem")))
+)
+```
+
+## Row {height="auto"}
+
+```{r}
+#| title: Ratings that change colour
+chg <- thresh |> filter(!stable) |>
+  mutate(indicator = ind_names[indicator_id], value = map2_chr(indicator_id, latest_value, fmt_value)) |>
+  arrange(geo_name, match(indicator_id, names(ind_names)))
+chip <- function(s) as.character(status_chip(s, s))
+div(class = "robust-notes",
+  reactable(chg |> select(geo_name, indicator, value, status_looser, status_default, status_stricter),
+    columns = list(
+      geo_name = colDef(name = "Municipality", minWidth = 160, style = list(fontWeight = 600), filterable = TRUE),
+      indicator = colDef(name = "Indicator", minWidth = 170, filterable = TRUE),
+      value = colDef(name = "Value", align = "right", minWidth = 70),
+      status_looser   = colDef(name = "Looser",   html = TRUE, align = "center", cell = function(v) chip(v)),
+      status_default  = colDef(name = "Default",  html = TRUE, align = "center", cell = function(v) chip(v)),
+      status_stricter = colDef(name = "Stricter", html = TRUE, align = "center", cell = function(v) chip(v))
+    ),
+    pagination = FALSE, compact = TRUE, height = 420, searchable = TRUE,
+    theme = reactableTheme(headerStyle = list(fontSize = "0.8rem", color = grey),
+                           cellStyle = list(fontSize = "0.85rem"))),
+  p(class = "muted small",
+    "Read with the funnel plot above: a rating that sits near a cut-off and is not significantly different from BC is the least certain on the scorecard.")
+)
+```
+
 # Indicator framework
 
 ## Row
@@ -359,7 +603,7 @@ reactable(
 
 ### Purpose
 
-An independent portfolio project showing how operational and performance data for housing could be brought together into a documented indicator framework and a corporate-style scorecard. It covers the 40 municipalities with Housing Target Orders under BC's *Housing Supply Act*, with British Columbia as a benchmark.
+An independent portfolio project showing how operational and performance data for housing could be brought together into a documented indicator framework and a scorecard of the kind used for performance reporting. It covers the 40 municipalities with Housing Target Orders under BC's *Housing Supply Act*, with British Columbia as a benchmark.
 
 **This is not an official product.** It is not affiliated with, produced for, or endorsed by BC Housing or the Government of British Columbia. Red, amber, and green thresholds are illustrative choices documented in the indicator framework, not official standards.
 
@@ -372,7 +616,7 @@ An independent portfolio project showing how operational and performance data fo
 
 ### Methods in brief
 
-- R pipeline: `R/01` to `R/04` and `R/06` download, verify, and tidy the data; `R/05_build_indicators.R` builds the indicator database, scorecard, framework, and data dictionary; `R/07_render_report_cards.R` renders the report card for each municipality.
+- R pipeline: `R/01` to `R/04` and `R/06` download, verify, and tidy the data; `R/05_build_indicators.R` builds the indicator database, scorecard, framework, and data dictionary; `R/07_render_report_cards.R` renders the report card for each municipality; `R/08_robustness.R` runs the checks on the Robustness page.
 - All joins use Statistics Canada census subdivision codes, not names (names are not unique).
 - BC benchmarks were checked against Statistics Canada's published figures (core housing need 14.9% in 2016 and 13.4% in 2021; renters 29.9% and 24.7%), and match exactly.
 
@@ -391,7 +635,7 @@ I am new to housing data; this project was a way to learn the main public source
 
 ### More projects
 
-- [REDCap starter kit](https://emmabranch.github.io/redcap-starter-kit/): from REDCap project to quality-checked report
+- [REDCap starter kit](https://emmabranch.github.io/redcap-starter-kit/): a national health survey rebuilt as a REDCap project, from data dictionary to report and map
 - [BC fish stock status](https://emmabranch.github.io/bc-fish-stock-status/): an exploratory rapid assessment toolkit
 - [BC lightstation sea temperatures](https://emmabranch.github.io/bc-lightstation-qc/): quality control and the 2014 to 2016 marine heatwave
 - [BC wildfire history](https://emmabranch.github.io/bc-wildfire-bigquery/): 76 fire seasons in Google BigQuery
@@ -402,6 +646,7 @@ I am new to housing data; this project was a way to learn the main public source
 - [Bike recall surveillance](https://emmabranch.github.io/bike-recall-surveillance/): which bike parts fail, and what is changing
 - [Gravel geometry explorer](https://emmabranch.github.io/gravel-geometry/): 24 gravel bikes compared and drawn to scale
 - [State of Scotland's Seas](https://emmabranch.github.io/scotland-seas-indicators/): an independent indicator report card for Scotland's seas
+- [Tipping the Scales](https://emmabranch.github.io/chronic-disease-sex-gaps/): sex differences in recorded chronic disease across Canada
 
 [GitHub](https://github.com/emmabranch) · [LinkedIn](https://www.linkedin.com/in/embranch/) · emma.branch@gmail.com
 

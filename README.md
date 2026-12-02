@@ -1,6 +1,6 @@
 # BC Municipal Housing Indicators
 
-A documented housing indicator framework and corporate-style performance scorecard for the 40 British Columbia municipalities with Housing Target Orders under the *Housing Supply Act*, with British Columbia as a benchmark. Built in R and Quarto from public data.
+A documented housing indicator framework and performance scorecard for the 40 British Columbia municipalities with Housing Target Orders under the *Housing Supply Act*, with British Columbia as a benchmark. Built in R and Quarto from public data.
 
 **Live dashboard:** https://emmabranch.github.io/bc-housing-indicators/ · **Example report card:** [Vancouver](https://emmabranch.github.io/bc-housing-indicators/reports/vancouver.html) · **More projects:** [github.com/emmabranch](https://github.com/emmabranch)
 
@@ -18,7 +18,8 @@ A documented housing indicator framework and corporate-style performance scoreca
 | Data dictionary for every output file | `data/data_dictionary.csv` |
 | Housing Supply Act targets and Year 1 results, with per-row source and verification status | `data/housing_targets.csv` |
 | Data quality log | `qa/data_quality_log.md` |
-| Quarto dashboard (overview, scorecard, map, framework, about) | `index.qmd`, rendered to `docs/` |
+| Robustness checks: tenure inequality (rate difference and rate ratio, renters vs owners), a funnel plot of statistical significance against the BC rate, and a sensitivity analysis of the status cut-offs | `R/08_robustness.R`, `data/robust_*.csv` |
+| Quarto dashboard (overview, scorecard, map, robustness, framework, about) | `index.qmd`, rendered to `docs/` |
 | Parameterised municipality report card (1 to 2 printable pages), rendered for all 40 municipalities | `reports/report_card.qmd`, rendered to `docs/reports/` |
 
 ## Indicators
@@ -74,7 +75,8 @@ Or run the scripts in order:
 5. `R/05_build_indicators.R`: indicator database, scorecard, framework, data dictionary
 6. `R/06_boundaries.R`: municipal boundaries
 7. `R/07_render_report_cards.R`: renders the report card for each municipality into `docs/reports/`
-8. `quarto render`: builds the dashboard into `docs/`
+8. `R/08_robustness.R`: tenure inequality, funnel plot, and threshold sensitivity data for the Robustness page
+9. `quarto render`: builds the dashboard into `docs/`
 
 To render a single report card, run in a terminal from the project root: `quarto render reports/report_card.qmd -P geo_uid:5915022` (any census subdivision code from `data/municipalities.csv`).
 
