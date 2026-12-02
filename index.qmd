@@ -70,12 +70,12 @@ latest_period <- setNames(framework$latest_period, framework$indicator_id)
 ```{r}
 #| label: hero
 # Decorative stripes: BC rental vacancy rate by year, one stripe per year,
-# tomato below the 3% reference and teal above it (ink midpoint)
+# tomato below the 3% reference and teal above it (lilac midpoint, the project pop colour)
 bc_vac_all <- long |> filter(geo_uid == "59", indicator_id == "VAC", !is.na(value)) |> arrange(year)
 stripe_col <- function(v) {
-  d <- pmax(-1, pmin(1, (v - 3) / 2.5))
-  if (d < 0) grDevices::rgb(grDevices::colorRamp(c("#2b2b2b", "#FF5A36"))(-d), maxColorValue = 255)
-  else       grDevices::rgb(grDevices::colorRamp(c("#2b2b2b", "#00C3AC"))(d),  maxColorValue = 255)
+  d <- pmax(-1, pmin(1, (v - 3) / 1.2))
+  if (d < 0) grDevices::rgb(grDevices::colorRamp(c("#B8B4FD", "#FF5A36"))(-d), maxColorValue = 255)
+  else       grDevices::rgb(grDevices::colorRamp(c("#B8B4FD", "#00C3AC"))(d),  maxColorValue = 255)
 }
 n_yr <- nrow(bc_vac_all)
 stripes <- paste(sprintf(
@@ -98,8 +98,8 @@ div(class = "hero",
   div(class = "hero-top",
     div(class = "hero-text",
       div(class = "eyebrow", "Independent portfolio project \u00b7 public data"),
-      h1(class = "hero-title", "40 BC municipalities.", tags$br(),
-         span(class = "hero-accent", "One documented housing scorecard.")),
+      h1(class = "hero-title", "BC municipal housing indicators.", tags$br(),
+         span(class = "hero-accent", "A scorecard for 40 municipalities.")),
       p(class = "hero-lede",
         "Housing Supply Act targets, core housing need, affordability, rental vacancy, and new supply for every municipality with a Housing Target Order, compared with British Columbia."),
       div(class = "hero-buttons",

@@ -132,12 +132,12 @@ body { color: var(--ink); }
 }
 .hero .hero-bg { position: absolute; inset: 0; z-index: 0; }
 .hero .hero-bg svg { display: block; width: 100%; height: 100%; }
-.hero .hero-bg rect { stroke: #111111; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.hero .hero-bg rect { stroke: #111111; stroke-width: 2px; vector-effect: non-scaling-stroke; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
   background:
     radial-gradient(circle at 85% 15%, rgba(184, 180, 253, 0.45) 0%, rgba(184, 180, 253, 0) 40%),
-    linear-gradient(100deg, rgba(17, 17, 17, 0.95) 0%, rgba(17, 17, 17, 0.78) 45%, rgba(17, 17, 17, 0.12) 100%);
+    linear-gradient(100deg, rgba(17, 17, 17, 0.92) 0%, rgba(17, 17, 17, 0.80) 45%, rgba(17, 17, 17, 0.25) 62%, rgba(17, 17, 17, 0) 74%);
 }
 .hero > .hero-top, .hero > .hero-note, .hero > .hero-disclaimer {
   position: relative; z-index: 2;
@@ -191,9 +191,9 @@ body { color: var(--ink); }
   padding: 3rem 2rem 6rem !important;
 }
 .hero::before {
+  /* Dark behind the text, clear on the right so the stripes show at full colour */
   background:
-    radial-gradient(circle at 85% 15%, rgba(123, 128, 242, 0.25) 0%, rgba(123, 128, 242, 0) 45%),
-    linear-gradient(100deg, rgba(17, 17, 17, 0.96) 0%, rgba(17, 17, 17, 0.84) 50%, rgba(17, 17, 17, 0.45) 100%);
+    linear-gradient(100deg, rgba(17, 17, 17, 0.92) 0%, rgba(17, 17, 17, 0.80) 45%, rgba(17, 17, 17, 0.25) 62%, rgba(17, 17, 17, 0) 74%);
 }
 .hero .hero-bg rect { stroke: rgba(17, 17, 17, 0.9); }
 .hero .hero-wave { display: none !important; }
