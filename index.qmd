@@ -3,6 +3,13 @@ title: "BC Municipal Housing Indicators"
 resources:
   - images/favicon.png
   - images/motif.svg
+  - data/scorecard_latest.csv
+  - data/indicators_long.csv
+  - data/housing_targets.csv
+  - data/housing_targets_progress.csv
+  - data/indicator_framework.csv
+  - data/data_dictionary.csv
+  - data/municipal_boundaries.geojson
 author: "Emma Branch"
 format:
   dashboard:
@@ -49,11 +56,14 @@ framework  <- read_csv("data/indicator_framework.csv", show_col_types = FALSE)
 scorecard  <- read_csv("data/scorecard_latest.csv", col_types = cols(geo_uid = "c", .default = col_guess()))
 long       <- read_csv("data/indicators_long.csv",  col_types = cols(geo_uid = "c", .default = col_guess()))
 targets    <- read_csv("data/housing_targets.csv",  col_types = cols(geo_uid = "c", .default = col_guess()))
+progress   <- read_csv("data/housing_targets_progress.csv", col_types = cols(geo_uid = "c", .default = col_guess()))
+# Latest annual housing target result for each municipality (one row each)
+hto_latest <- progress |> group_by(geo_uid) |> slice_max(report_year, n = 1) |> ungroup()
 boundaries <- st_read("data/municipal_boundaries.geojson", quiet = TRUE)
 
-headline_ids <- c("HTO_Y1", "COMPL_RATE", "CHN_ALL", "CHN_RENT", "UNAFF_RENT", "VAC")
+headline_ids <- c("HTO", "COMPL_RATE", "CHN_ALL", "CHN_RENT", "UNAFF_RENT", "VAC")
 short_names <- c(
-  HTO_Y1 = "Housing target, Year 1", COMPL_RATE = "Completions per 1,000 households",
+  HTO = "Housing target, latest year", COMPL_RATE = "Completions per 1,000 households",
   CHN_ALL = "Core housing need", CHN_RENT = "Renters in core housing need",
   UNAFF_RENT = "Renters paying 30%+", VAC = "Rental vacancy rate"
 )
@@ -83,8 +93,8 @@ stripes <- paste(sprintf(
   seq_len(n_yr) - 1, vapply(bc_vac_all$value, stripe_col, character(1)),
   bc_vac_all$year, formatC(bc_vac_all$value, format = "f", digits = 1)), collapse = "")
 
-n_green_hto <- sum(munis_sc$indicator_id == "HTO_Y1" & munis_sc$status == "Green")
-n_rated_hto <- sum(munis_sc$indicator_id == "HTO_Y1" & munis_sc$status %in% c("Green", "Amber", "Red"))
+n_green_hto <- sum(munis_sc$indicator_id == "HTO" & munis_sc$status == "Green")
+n_rated_hto <- sum(munis_sc$indicator_id == "HTO" & munis_sc$status %in% c("Green", "Amber", "Red"))
 
 bc_vac_latest <- bc_sc |> filter(indicator_id == "VAC")
 stat_box <- function(n, label) div(class = "stat-box", span(class = "num", n), span(class = "lab", label))
@@ -116,7 +126,7 @@ div(class = "hero",
 ),
 div(class = "stat-row",
   stat_box(nrow(munis_sc |> distinct(geo_uid)), "municipalities with Housing Target Orders"),
-  stat_box(sprintf("%d of %d", n_green_hto, n_rated_hto), "met their Year 1 housing target"),
+  stat_box(sprintf("%d of %d", n_green_hto, n_rated_hto), "met their latest housing target"),
   stat_box(fmt_value("VAC", bc_vac_latest$latest_value),
            sprintf("BC rental vacancy rate, October %d", bc_vac_latest$latest_year)),
   stat_box(length(headline_ids), "headline indicators, each compared with BC or a target")
@@ -131,13 +141,13 @@ div(class = "stat-row",
 comparator_text <- function(id) {
   bc <- bc_sc |> filter(indicator_id == id)
   switch(id,
-    HTO_Y1     = "Target: 100% of Year 1 target",
+    HTO     = "Target: 100% of cumulative target",
     VAC        = sprintf("Reference: 3%% (BC %s, %s)", fmt_value("VAC", bc$latest_value), bc$latest_year),
     sprintf("Benchmark: BC %s (%s)", fmt_value(id, bc$latest_value), bc$latest_year))
 }
 period_text <- function(id) {
   switch(id,
-    HTO_Y1     = "Year 1 periods end 2024 to 2025, by group",
+    HTO     = "Latest reported year, ending 2025 or 2026 by group",
     COMPL_RATE = sprintf("Average %d to %d", latest_period[["COMPL_RATE"]] - 2, latest_period[["COMPL_RATE"]]),
     CHN_ALL = , CHN_RENT = , UNAFF_RENT = "Census 2021",
     VAC        = sprintf("October %d", latest_period[["VAC"]]))
@@ -163,27 +173,32 @@ div(class = "kpi-grid", tiles)
 ## Row
 
 ```{r}
-#| title: Housing target progress, Year 1 (net new units as % of Year 1 target)
-hto <- targets |>
-  filter(!is.na(y1_pct_of_target)) |>
-  left_join(munis_sc |> filter(indicator_id == "HTO_Y1") |> select(geo_uid, status), by = "geo_uid") |>
-  arrange(desc(y1_pct_of_target))
-max_pct <- max(hto$y1_pct_of_target)
+#| title: Housing target progress, latest reported year (cumulative net new units as % of cumulative target)
+hto <- hto_latest |>
+  left_join(munis_sc |> filter(indicator_id == "HTO") |> select(geo_uid, status, out_of_date), by = "geo_uid") |>
+  arrange(desc(pct_of_target))
+max_pct <- max(hto$pct_of_target)
 rows <- lapply(seq_len(nrow(hto)), function(i) {
   r <- hto[i, ]; st <- style_for(r$status)
-  w <- 100 * min(r$y1_pct_of_target, max_pct) / max_pct
-  tip <- sprintf("%s (Group %d): %s of %s net new units, %s of Year 1 target. %s.",
-                 r$municipality, r$hto_group, format(r$y1_net_new, big.mark = ","),
-                 format(r$target_y1, big.mark = ","), fmt_value("HTO_Y1", r$y1_pct_of_target), r$status)
+  w <- 100 * min(r$pct_of_target, max_pct) / max_pct
+  tip <- sprintf("%s (Group %d), cumulative to the end of Year %d (%s): %s of %s net new units, %s of cumulative target. %s.%s",
+                 r$municipality, r$hto_group, r$report_year, format(as.Date(r$period_end), "%B %Y"),
+                 format(r$net_new_cumulative, big.mark = ","), format(r$target_cumulative, big.mark = ","),
+                 fmt_value("HTO", r$pct_of_target), r$status,
+                 if (isTRUE(r$out_of_date)) " A newer report was due but not found." else "")
   div(class = "hbar-row", title = tip,
-      div(class = "hbar-label", r$municipality, span(class = "muted", sprintf(" G%d", r$hto_group))),
+      div(class = "hbar-label", r$municipality,
+          span(class = "muted", sprintf(" G%d · Y%d%s", r$hto_group, r$report_year,
+                                        if (isTRUE(r$out_of_date)) " †" else ""))),
       div(class = "hbar-track",
           div(class = "hbar-fill", style = sprintf("width:%.1f%%;background:%s;", w, st$fill)),
           div(class = "hbar-target", style = sprintf("left:%.1f%%;", 100 * 100 / max_pct))),
-      div(class = "hbar-value", status_chip(r$status, fmt_value("HTO_Y1", r$y1_pct_of_target))))
+      div(class = "hbar-value", status_chip(r$status, fmt_value("HTO", r$pct_of_target))))
 })
 div(class = "hbar-chart",
-    div(class = "hbar-note", "Dashed line = 100% of Year 1 target. Group 4 (10 municipalities) not yet assessed. Hover a row for unit counts."),
+    div(class = "hbar-note", sprintf(
+      "Dashed line = 100%% of cumulative target. G = group, Y = reporting year. † = a newer report was due but not found. No annual result found yet for %d municipalities. Hover a row for unit counts.",
+      40 - nrow(hto))),
     rows)
 ```
 
@@ -510,10 +525,10 @@ div(class = "robust-notes",
 
 ```{r}
 #| title: "3. Sensitivity analysis: do the ratings depend on the cut-offs?"
-ind_names <- c(HTO_Y1 = "Housing target, Year 1", COMPL_RATE = "Completions per 1,000 households",
+ind_names <- c(HTO = "Housing target, latest year", COMPL_RATE = "Completions per 1,000 households",
                CHN_ALL = "Core housing need", CHN_RENT = "Renters in core housing need",
                UNAFF_RENT = "Renters paying 30%+", VAC = "Rental vacancy rate")
-shift_text <- c(HTO_Y1 = "Green 90 / 100 / 110%; Amber 65 / 75 / 85%",
+shift_text <- c(HTO = "Green 90 / 100 / 110%; Amber 65 / 75 / 85%",
                 COMPL_RATE = "Green 90 / 100 / 110% of BC; Amber 65 / 75 / 85% of BC",
                 CHN_ALL = "Green up to BC −1 / 0 / +1 points; Amber up to BC +1 / +2 / +3",
                 CHN_RENT = "Green up to BC −1 / 0 / +1 points; Amber up to BC +1 / +2 / +3",
@@ -595,6 +610,116 @@ reactable(
 )
 ```
 
+# Resources
+
+```{r}
+#| label: resources-setup
+#| include: false
+# Key numbers for the Resources page, all computed from the same files as the
+# rest of the dashboard so they update whenever the pipeline is re-run.
+
+# Housing targets: latest annual result for each municipality with one
+n_hto     <- nrow(hto_latest)
+n_met     <- sum(hto_latest$pct_of_target >= 100)
+n_y2      <- sum(hto_latest$report_year == 2)
+n_pending <- 40 - n_hto
+hto_hi    <- slice_max(hto_latest, pct_of_target, n = 1, with_ties = FALSE)
+hto_lo    <- slice_min(hto_latest, pct_of_target, n = 1, with_ties = FALSE)
+n_primary <- sum(hto_latest$verified_primary %in% TRUE)
+
+# BC benchmarks from the scorecard
+bc_val <- function(id) bc_sc$latest_value[bc_sc$indicator_id == id]
+bc_yr  <- function(id) bc_sc$latest_year[bc_sc$indicator_id == id]
+bc_old <- function(id) bc_sc$prior_value[bc_sc$indicator_id == id]
+
+# BC vacancy: most recent earlier year with a rate at least as high as the latest
+vac_series <- long |> filter(geo_uid == "59", indicator_id == "VAC", !is.na(value)) |> arrange(year)
+vac_now    <- tail(vac_series, 1)
+vac_since  <- vac_series |> filter(year < vac_now$year, value >= vac_now$value) |> pull(year) |> max()
+
+# Municipality with the highest share of renters in core housing need (2021)
+rent_hi <- munis_sc |> filter(indicator_id == "CHN_RENT") |>
+  slice_max(latest_value, n = 1, with_ties = FALSE)
+
+pct <- function(x) paste0(formatC(x, format = "f", digits = 1), "%")
+```
+
+## Row {height="auto"}
+
+::: {.card title="Resources"}
+
+Key numbers, tables, and report cards from this project, free to reuse with credit. Every figure below comes from the same files as the rest of the site. Please quote the period for each figure, because indicators come from different years.
+
+### Key numbers
+
+- **`r n_met` of `r n_hto` municipalities had met or exceeded their cumulative housing target** in their latest reported year (`r sum(hto_latest$report_year == 3)` with Year 3 results, `r n_y2` with Year 2, and the rest Year 1). Reporting years differ by group and end between July 2025 and September 2026. No annual result was found for the other `r n_pending` municipalities when the data were compiled in December 2026.
+- **Latest results ranged from `r fmt_value("HTO", hto_lo$pct_of_target)` of the cumulative target (`r hto_lo$municipality`) to `r fmt_value("HTO", hto_hi$pct_of_target)` (`r hto_hi$municipality`).**
+- **BC's rental vacancy rate was `r pct(vac_now$value)` in October `r vac_now$year`**, the highest since `r vac_since`. This covers purpose-built rental units only.
+- **`r pct(bc_val("CHN_ALL"))` of BC households were in core housing need in `r bc_yr("CHN_ALL")`** (down from `r pct(bc_old("CHN_ALL"))` in 2016), and **`r pct(bc_val("CHN_RENT"))` of renter households** (down from `r pct(bc_old("CHN_RENT"))`). Temporary pandemic benefits in 2020 incomes likely lowered measured need in 2021.
+- **`r rent_hi$geo_name` had the highest share of renter households in core housing need** among the 40 municipalities: `r pct(rent_hi$latest_value)` in `r rent_hi$latest_year`.
+- **BC averaged `r fmt_value("COMPL_RATE", bc_val("COMPL_RATE"))` housing completions per 1,000 households per year**, `r bc_yr("COMPL_RATE") - 2` to `r bc_yr("COMPL_RATE")`.
+
+### Downloads
+
+CSV files, one row per municipality and indicator unless stated. Column definitions are in the data dictionary.
+
+- [Scorecard, latest values](data/scorecard_latest.csv){download="bc_housing_scorecard_latest.csv"}: latest value, comparison with BC, and rating for every indicator and municipality
+- [All indicator values by year](data/indicators_long.csv){download="bc_housing_indicators_by_year.csv"}
+- [Housing target results by year](data/housing_targets_progress.csv){download="bc_housing_target_progress.csv"}: cumulative targets, net new units, reporting periods, and the source of each value
+- [Housing targets and Year 1 results](data/housing_targets.csv){download="bc_housing_targets.csv"}: five-year and Year 1 targets
+- [Indicator framework](data/indicator_framework.csv){download="bc_housing_indicator_framework.csv"}: definitions, sources, rating rules, and limitations
+- [Data dictionary](data/data_dictionary.csv){download="bc_housing_data_dictionary.csv"}
+- [Municipal boundaries (GeoJSON)](data/municipal_boundaries.geojson){download="bc_housing_municipal_boundaries.geojson"}
+
+**A note on the housing target figures:** there is no machine-readable official source, so the results were compiled by hand in December 2026. `r n_primary` of the `r n_hto` latest results come from the municipality's own report or news release, or the BC Government's copy of the report; the rest come from news coverage of a report or the Storeys housing targets tracker. The `source_type`, `verified_primary`, `source_url`, and `note` columns say which is which. Please check a value against the municipality's own progress report before publishing it.
+
+### Report cards
+
+One page per municipality, with every indicator compared with BC:
+
+```{r}
+#| label: report-card-links
+#| output: asis
+munis <- sort(unique(munis_sc$geo_name))
+cat(paste0("[", munis, "](reports/", slugify(munis), ".html)", collapse = " · "))
+```
+
+### Terms in plain words
+
+Housing Target Order
+: An order under BC's *Housing Supply Act* that sets a five-year housing target for a municipality, split into yearly targets. The 40 municipalities here were named in four groups, so their target years start at different times.
+
+Net new units
+: New homes completed minus homes demolished, as counted for the Housing Supply Act. This is different from CMHC completions, which do not subtract demolitions.
+
+Core housing need
+: A household is in core housing need if its home is unaffordable, needs major repairs, or is too small for the household, and it could not afford a suitable local home without spending 30% or more of its income. Defined by CMHC and measured in the census.
+
+Rental vacancy rate
+: The share of purpose-built rental units (buildings with 3 or more rental units) that are empty and available to rent in October. Secondary rentals such as basement suites and rented condos are not included.
+
+Red, amber, and green
+: Illustrative ratings that compare each municipality with BC or with its target. They are documented in the Indicator framework tab and are not official standards. The Robustness tab shows which ratings change if the cut-offs move.
+
+Municipality vs metro area
+: Figures here are for municipalities (census subdivisions). Many published figures are for metropolitan areas (such as "Vancouver CMA"), which are larger and not directly comparable.
+
+### Reusing this material
+
+- **Charts, tables, and report cards** made for this project: free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit "Emma Branch, Source to Sea Data".
+- **Underlying data** keep their original licences: Statistics Canada Open Licence for census data, and CMHC data *adapted from Canada Mortgage and Housing Corporation, Housing Market Information Portal*, reproduced on an "as is" basis with the permission of CMHC.
+- **Code:** MIT licence, on [GitHub](https://github.com/emmabranch/bc-housing-indicators).
+
+**Suggested citation:** Branch, E. (2026). *BC municipal housing indicators: a scorecard for 40 municipalities.* Source to Sea Data. https://emmabranch.github.io/bc-housing-indicators/
+
+### Questions or specific numbers
+
+If you need a figure for a particular municipality, or want to check how something was calculated, email [emma.branch@gmail.com](mailto:emma.branch@gmail.com).
+
+This is an independent project. It is not affiliated with, produced for, or endorsed by BC Housing or the Government of British Columbia.
+
+:::
+
 # About
 
 ## Row
@@ -611,7 +736,7 @@ An independent portfolio project showing how operational and performance data fo
 
 - **Statistics Canada**, Census of Population 2016 and 2021, Table 98-10-0259-01, *Housing indicators by tenure*. Statistics Canada Open Licence.
 - **CMHC Housing Market Information Portal**: Rental Market Survey (vacancy rate, average rent, average rent change) and Starts and Completions Survey (completions), accessed with the `cmhc` R package. *Adapted from Canada Mortgage and Housing Corporation, Housing Market Information Portal, accessed November 2026. This information is reproduced and distributed on an "as is" basis with the permission of CMHC.*
-- **Housing Supply Act targets and Year 1 results**: BC Government news releases and municipal progress reports, with some values from the Storeys housing targets tracker (secondary). Each value's source and verification status is recorded in `data/housing_targets.csv`.
+- **Housing Supply Act targets and results**: municipal progress reports and news releases, the BC Government's copies of progress reports, BC Government news releases, news coverage of progress reports, and the Storeys housing targets tracker (secondary). Each value's source and verification status is recorded in `data/housing_targets_progress.csv`.
 - **Boundaries**: Statistics Canada, 2021 Census cartographic boundary files (census subdivisions). Basemap: Esri World Gray Canvas.
 
 ### Methods in brief
@@ -624,7 +749,7 @@ An independent portfolio project showing how operational and performance data fo
 
 - Census indicators are from 2021, the latest available. 2020 incomes included temporary pandemic benefits, which likely lowered measured need.
 - CMHC rental data cover purpose-built rentals only, and values are suppressed when unreliable; latest values older than the most recent survey year are flagged.
-- Housing target Year 1 periods differ by group, and Group 4 results were not yet published at the time of compilation.
+- Housing target reporting years differ by group. The latest result is Year 3 for four Group 1 municipalities, Year 2 for most others, and Year 1 for Group 4. Group 1 Year 3 reports (to September 2026) were still being received when the data were compiled because the deadline was extended after the October 2026 civic elections, and some other newer reports were not found; these are flagged on the Overview chart.
 - CMHC completions are gross; Housing Supply Act net new units subtract demolitions, so the two do not match.
 
 ### About me
@@ -639,12 +764,12 @@ I am new to housing data; this project was a way to learn the main public source
 - [BC fish stock status](https://emmabranch.github.io/bc-fish-stock-status/): an exploratory rapid assessment toolkit
 - [BC lightstation sea temperatures](https://emmabranch.github.io/bc-lightstation-qc/): quality control and the 2014 to 2016 marine heatwave
 - [BC wildfire history](https://emmabranch.github.io/bc-wildfire-bigquery/): 76 fire seasons in Google BigQuery
-- [VCH climate equity profile](https://emmabranch.github.io/vch-climate-equity-profile/): heat, smoke, and green cover in VCH communities
+- [VCH climate equity profile](https://emmabranch.github.io/vch-climate-equity-profile/): social vulnerability and green cover, by neighbourhood
 - [BC Salmon Explorer](https://emmabranch.shinyapps.io/bc-salmon-explorer/): one map of how BC's salmon are doing
 - [Ontario mining claims and caribou](https://emmabranch.github.io/ontario-claims-caribou/): caribou ranges under active mining claims
 - [Whales of the Salish Sea](https://emmabranch.github.io/salish-sea-whales/): more whales, or more watchers?
 - [Bike recall surveillance](https://emmabranch.github.io/bike-recall-surveillance/): which bike parts fail, and what is changing
-- [Gravel geometry explorer](https://emmabranch.github.io/gravel-geometry/): 24 gravel bikes compared and drawn to scale
+- [Gravel geometry explorer](https://emmabranch.github.io/gravel-geometry/): 25 gravel bikes compared and drawn to scale
 - [State of Scotland's Seas](https://emmabranch.github.io/scotland-seas-indicators/): an independent indicator report card for Scotland's seas
 - [Tipping the Scales](https://emmabranch.github.io/chronic-disease-sex-gaps/): sex differences in recorded chronic disease across Canada
 

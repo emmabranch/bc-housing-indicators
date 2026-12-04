@@ -99,3 +99,22 @@ a:focus-visible, button:focus-visible { outline: 3px solid #2340FF; outline-offs
 /* Header bar: same size and rule as the other portfolio sites and Source to Sea Data */
 #quarto-dashboard-header .navbar { min-height: 78px; border-bottom: 3px solid #111111; padding-top: 0.5rem; padding-bottom: 0.5rem; }
 #quarto-dashboard-header .navbar-logo, .navbar-logo { max-height: 48px !important; height: 48px; }
+
+/* ---------- Header on narrower windows ----------
+   The dashboard header doesn't collapse into a menu until phone width, so on
+   laptop-size windows the title and tab names wrapped onto several lines.
+   Keep every item on one line, tighten spacing, and let the tab row scroll
+   sideways if it still doesn't fit. */
+#quarto-dashboard-header .navbar-title,
+#quarto-dashboard-header .navbar-title-text,
+#quarto-dashboard-header .navbar-author,
+#quarto-dashboard-header .nav-link { white-space: nowrap; }
+@media (max-width: 1499.98px) {
+  #quarto-dashboard-header .navbar-author { display: none; }   /* name is in the hero and footer */
+  #quarto-dashboard-header .nav-link { padding-left: 0.55rem !important; padding-right: 0.55rem !important; font-size: 0.95rem; }
+  #quarto-dashboard-header .navbar-title-text { font-size: 1.15rem; }
+}
+@media (min-width: 768px) {
+  #quarto-dashboard-header .navbar-collapse { overflow-x: auto; scrollbar-width: thin; }
+  #quarto-dashboard-header .navbar-nav { flex-wrap: nowrap; }
+}

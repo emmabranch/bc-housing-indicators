@@ -115,9 +115,9 @@ write_csv(funnel, here("data", "robust_funnel.csv"))
 #   Vacancy:             Green 2.5/3.0/3.5%, Amber 1.5/2.0/2.5%
 rate_status <- function(id, v, comp, shift) {   # shift: -1 looser, 0 default, +1 stricter
   case_when(
-    id == "HTO_Y1" & v >= 100 + 10 * shift ~ "Green",
-    id == "HTO_Y1" & v >=  75 + 10 * shift ~ "Amber",
-    id == "HTO_Y1"                         ~ "Red",
+    id == "HTO" & v >= 100 + 10 * shift ~ "Green",
+    id == "HTO" & v >=  75 + 10 * shift ~ "Amber",
+    id == "HTO"                         ~ "Red",
     id == "VAC" & v >= 3 + 0.5 * shift     ~ "Green",
     id == "VAC" & v >= 2 + 0.5 * shift     ~ "Amber",
     id == "VAC"                            ~ "Red",

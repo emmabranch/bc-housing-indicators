@@ -30,7 +30,7 @@ style_for <- function(s) {
 fmt_value <- function(indicator_id, x) {
   if (length(x) == 0 || is.na(x)) return("–")
   switch(indicator_id,
-    HTO_Y1     = paste0(format(round(x), big.mark = ","), "%"),
+    HTO     = paste0(format(round(x), big.mark = ","), "%"),
     COMPL_RATE = formatC(x, format = "f", digits = 1),
     CHN_ALL    = , CHN_RENT = , UNAFF_RENT = , VAC = , RENT_CHG = paste0(formatC(x, format = "f", digits = 1), "%"),
     RENT_AVG   = paste0("$", format(round(x), big.mark = ",")),

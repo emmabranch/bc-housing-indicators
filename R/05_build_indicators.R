@@ -3,7 +3,7 @@
 # red/amber/green (RAG) status, the indicator framework, and the data dictionary.
 #
 # Inputs (from earlier scripts):
-#   data/municipalities.csv, data/housing_targets.csv
+#   data/municipalities.csv, data/housing_targets.csv, data/housing_targets_progress.csv
 #   data-raw/census_98100259_bc.rds, data-raw/cmhc_*.rds
 # Outputs:
 #   data/indicators_long.csv     one row per geography x indicator x year
@@ -18,6 +18,8 @@ library(here)
 munis   <- read_csv(here("data", "municipalities.csv"), col_types = cols(.default = "c"))
 targets <- read_csv(here("data", "housing_targets.csv"),
                     col_types = cols(geo_uid = "c", .default = col_guess()))
+progress <- read_csv(here("data", "housing_targets_progress.csv"),
+                     col_types = cols(geo_uid = "c", .default = col_guess()))
 
 census  <- readRDS(here("data-raw", "census_98100259_bc.rds"))
 vac     <- readRDS(here("data-raw", "cmhc_vacancy.rds"))
@@ -116,13 +118,16 @@ compl_rate <- cmhc_long |>
   )
 
 # ---- 3. Housing Supply Act target progress -------------------------------------
-hto_long <- targets |>
+# One row per municipality and reporting year (cumulative % of cumulative target).
+# year = calendar year in which the reporting period ends, so the latest row is
+# the latest reporting year and the previous row is the year before.
+hto_long <- progress |>
   transmute(
     geo_uid,
-    indicator_id = "HTO_Y1",
-    year         = as.integer(substr(y1_period_end, 1, 4)),
-    value        = y1_pct_of_target,
-    quality      = if_else(y1_verified_primary,
+    indicator_id = "HTO",
+    year         = as.integer(format(as.Date(period_end), "%Y")),
+    value        = pct_of_target,
+    quality      = if_else(verified_primary,
                            "Verified against primary source",
                            "Secondary source, not independently verified")
   )
@@ -138,12 +143,12 @@ framework <- tribble(
   ~indicator_id, ~indicator_name, ~domain, ~kpi_type, ~unit, ~direction,
   ~definition, ~source, ~source_detail, ~frequency, ~comparator_type, ~comparator, ~rag_rule, ~limitations,
 
-  "HTO_Y1", "Housing target progress (Year 1)", "Supply", "Headline KPI (RAG)", "% of Year 1 target", "Higher is better",
-  "Net new units completed in the municipality's first Housing Target Order year, as a percentage of its Year 1 target. Net new units = completions (occupancy permits) minus demolitions.",
-  "BC Government news releases; Storeys housing targets tracker", "See data/housing_targets.csv for per-row source URLs", "Annual (period differs by group)",
-  "Target", "100% of Year 1 target",
-  "Green: 100% or more. Amber: 75% to 99.9%. Red: below 75%. Group 4: not yet assessed.",
-  "Year 1 periods differ by group, so results are not for the same 12 months. Some values from a secondary source (flagged). Municipal reports, not audited figures. Targets measure completions, which lag approvals by years.",
+  "HTO", "Housing target progress (latest year)", "Supply", "Headline KPI (RAG)", "% of cumulative target", "Higher is better",
+  "Net new units completed since the municipality's Housing Target Order took effect, as a percentage of its cumulative target for the latest reporting year with a published result (Year 3 for four Group 1 municipalities, Year 2 for most others, Year 1 for Group 4). Net new units = completions (occupancy permits) minus demolitions.",
+  "Municipal progress reports and news releases; BC Government copies of progress reports and news releases; news coverage of progress reports; Storeys housing targets tracker", "See data/housing_targets_progress.csv for per-row source URLs", "Annual (period differs by group)",
+  "Target", "100% of cumulative target",
+  "Green: 100% or more. Amber: 75% to 99.9%. Red: below 75%. Not yet assessed: no annual result found.",
+  "Reporting years differ by group, so results are not for the same period. Where a newer report was due but not found (including Group 1 Year 3 reports delayed by the October 2026 civic elections), the older result is shown and flagged as out of date. Some values come from news coverage of a report rather than the report itself (flagged). Municipal reports, not audited figures. Targets measure completions, which lag approvals by years.",
 
   "COMPL_RATE", "Housing completions per 1,000 households", "Supply", "Headline KPI (RAG)", "Completions per 1,000 households per year", "Higher is better",
   "Average annual housing completions over the latest three years, per 1,000 households counted in the 2021 Census.",
@@ -225,6 +230,12 @@ bc_benchmarks <- indicators_long |>
   filter(geo_uid == "59", !is.na(value)) |>
   select(indicator_id, year, bc_value = value)
 
+# End year of the latest housing target reporting year expected for each group
+# at compilation (December 2026). Group 1 Year 3 ended 2026-09-30; its reporting
+# deadline was extended after the October 2026 civic elections, so some Group 1
+# Year 3 results were not yet published (see R/04_housing_targets.R).
+hto_expected_year <- c(`1` = 2026L, `2` = 2026L, `3` = 2026L, `4` = 2026L)
+
 scorecard_latest <- expand_grid(geos, indicator_id = framework$indicator_id) |>
   left_join(latest, by = c("geo_uid", "indicator_id")) |>
   left_join(series_latest, by = "indicator_id") |>
@@ -232,24 +243,27 @@ scorecard_latest <- expand_grid(geos, indicator_id = framework$indicator_id) |>
   left_join(framework |> select(indicator_id, kpi_type), by = "indicator_id") |>
   mutate(
     change_from_prior = latest_value - prior_value,
-    # Housing target periods differ by group by design, so they are never "out of date"
-    out_of_date = indicator_id != "HTO_Y1" & !is.na(latest_year) &
-                  latest_year < series_latest_year,
+    # Housing target years differ by group by design, so each group is compared
+    # with the end year of the latest reporting year expected for that group
+    out_of_date = if_else(
+      indicator_id == "HTO",
+      coalesce(latest_year < hto_expected_year[as.character(hto_group)], FALSE),
+      !is.na(latest_year) & latest_year < series_latest_year),
     comparator_value = case_when(
-      indicator_id == "HTO_Y1" ~ 100,
+      indicator_id == "HTO" ~ 100,
       indicator_id == "VAC"    ~ 3,
       indicator_id %in% c("CHN_ALL", "CHN_RENT", "UNAFF_RENT", "COMPL_RATE") ~ bc_value,
       TRUE ~ NA_real_
     ),
     status = case_when(
       kpi_type == "Supporting"                                   ~ "Not rated",
-      indicator_id == "HTO_Y1" & geo_level == "Province"         ~ "Not applicable",
-      indicator_id == "HTO_Y1" & hto_group == 4                  ~ "Not yet assessed",
+      indicator_id == "HTO" & geo_level == "Province"         ~ "Not applicable",
+      indicator_id == "HTO" & is.na(latest_value)             ~ "Not yet assessed",
       is.na(latest_value)                                        ~ "No data",
       geo_level == "Province" & indicator_id != "VAC"            ~ "Benchmark",
-      indicator_id == "HTO_Y1" & latest_value >= 100             ~ "Green",
-      indicator_id == "HTO_Y1" & latest_value >= 75              ~ "Amber",
-      indicator_id == "HTO_Y1"                                   ~ "Red",
+      indicator_id == "HTO" & latest_value >= 100             ~ "Green",
+      indicator_id == "HTO" & latest_value >= 75              ~ "Amber",
+      indicator_id == "HTO"                                   ~ "Red",
       indicator_id == "VAC" & latest_value >= 3                  ~ "Green",
       indicator_id == "VAC" & latest_value >= 2                  ~ "Amber",
       indicator_id == "VAC"                                      ~ "Red",
@@ -289,6 +303,14 @@ data_dictionary <- tribble(
   "housing_targets.csv", "target_src_url / y1_src_url", "text", "Source URLs",
   "housing_targets.csv", "y1_src_type", "text", "Primary (BC Government) or Secondary (news tracker)",
   "housing_targets.csv", "y1_verified_primary", "logical", "TRUE if the Year 1 value was checked against a primary source",
+  "housing_targets_progress.csv", "report_year", "integer", "Housing Target Order reporting year (1 = first year)",
+  "housing_targets_progress.csv", "period_start / period_end", "date", "Start and end of that reporting year; the results are cumulative from the start of the order",
+  "housing_targets_progress.csv", "target_cumulative", "integer", "Cumulative net new unit target for that reporting year",
+  "housing_targets_progress.csv", "net_new_cumulative", "integer", "Cumulative net new units reported (completions minus demolitions)",
+  "housing_targets_progress.csv", "pct_of_target", "number", "net_new_cumulative as a percentage of target_cumulative",
+  "housing_targets_progress.csv", "source_type", "text", "Primary (municipal), Primary (BC Government), Secondary (news), or Secondary (news tracker)",
+  "housing_targets_progress.csv", "verified_primary", "logical", "TRUE if the value comes from, or was checked against, a primary source",
+  "housing_targets_progress.csv", "source_url / note", "text", "Source URL and any note on how the value was derived",
   "indicators_long.csv", "geo_uid", "text", "Census subdivision code; 59 = British Columbia",
   "indicators_long.csv", "geo_name", "text", "Geography name",
   "indicators_long.csv", "geo_level", "text", "Province or Municipality",

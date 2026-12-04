@@ -13,6 +13,14 @@ housing_targets.csv,target_src / y1_src,text,"Source codes: G1T, G2T, G3R = BC G
 housing_targets.csv,target_src_url / y1_src_url,text,Source URLs
 housing_targets.csv,y1_src_type,text,Primary (BC Government) or Secondary (news tracker)
 housing_targets.csv,y1_verified_primary,logical,TRUE if the Year 1 value was checked against a primary source
+housing_targets_progress.csv,report_year,integer,Housing Target Order reporting year (1 = first year)
+housing_targets_progress.csv,period_start / period_end,date,Start and end of that reporting year; the results are cumulative from the start of the order
+housing_targets_progress.csv,target_cumulative,integer,Cumulative net new unit target for that reporting year
+housing_targets_progress.csv,net_new_cumulative,integer,Cumulative net new units reported (completions minus demolitions)
+housing_targets_progress.csv,pct_of_target,number,net_new_cumulative as a percentage of target_cumulative
+housing_targets_progress.csv,source_type,text,"Primary (municipal), Primary (BC Government), Secondary (news), or Secondary (news tracker)"
+housing_targets_progress.csv,verified_primary,logical,"TRUE if the value comes from, or was checked against, a primary source"
+housing_targets_progress.csv,source_url / note,text,Source URL and any note on how the value was derived
 indicators_long.csv,geo_uid,text,Census subdivision code; 59 = British Columbia
 indicators_long.csv,geo_name,text,Geography name
 indicators_long.csv,geo_level,text,Province or Municipality

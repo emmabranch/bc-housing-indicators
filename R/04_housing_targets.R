@@ -115,3 +115,58 @@ cat("\nRows with Year 1 result:", sum(!is.na(housing_targets$y1_net_new)), "of 4
 cat("Year 1 results verified against a primary source:",
     sum(housing_targets$y1_verified_primary), "of",
     sum(!is.na(housing_targets$y1_net_new)), "\n")
+# ---- Progress across reporting years -----------------------------------------
+# Later annual results (Year 2 for Groups 1 to 3, Year 1 for Group 4) were
+# hand-compiled on 2026-12-04 into data-raw/housing_targets_latest.csv, one row
+# per municipality with its source. Sources, in order of preference: the
+# municipality's own progress report or news release, the BC Government's copy
+# of the report, then news coverage of the report (flagged as secondary).
+# Targets and results are cumulative from the Housing Target Order start date.
+# Not found at compilation: Year 2 for City of Langley, Mission, North Saanich;
+# Year 1 for Burnaby, Coquitlam, Courtenay, Langford, Penticton, Pitt Meadows.
+# Group 1 Year 3 reports (to 2026-09-30) were still being received in December
+# 2026 because the deadline was extended after the October 2026 civic elections.
+# Year 3 added for Vancouver, Saanich, Abbotsford, and Port Moody; the other six
+# keep Year 2 and are flagged as out of date until their reports are published.
+# period_start / period_end are the start and end of the reporting year; the
+# results themselves are cumulative from the start of the order.
+
+latest_raw <- read_csv(here("data-raw", "housing_targets_latest.csv"),
+                       col_types = cols(geo_uid = "c", period_start = "D",
+                                        period_end = "D", .default = col_guess()))
+
+# Year 1 results in the same long shape (Year 1 cumulative = Year 1 itself)
+progress_y1 <- housing_targets |>
+  filter(!is.na(y1_net_new)) |>
+  transmute(geo_uid, municipality, hto_group, report_year = 1L,
+            period_start = as.Date(y1_period_start), period_end = as.Date(y1_period_end),
+            target_cumulative = target_y1, net_new_cumulative = y1_net_new,
+            pct_of_target = y1_pct_of_target, source_type = y1_src_type,
+            verified_primary = y1_verified_primary, source_url = y1_src_url,
+            note = NA_character_)
+
+# Newer results; anything from a municipal or BC Government report counts as primary
+progress_new <- latest_raw |>
+  transmute(geo_uid, municipality, hto_group = as.integer(hto_group),
+            report_year = as.integer(report_year), period_start, period_end,
+            target_cumulative, net_new_cumulative,
+            pct_of_target = round(100 * net_new_cumulative / target_cumulative, 1),
+            source_type,
+            verified_primary = str_starts(source_type, "Primary"),
+            source_url, note)
+
+housing_targets_progress <- bind_rows(progress_y1, progress_new) |>
+  arrange(hto_group, municipality, report_year)
+
+# Integrity checks: one row per municipality and year, known municipalities only,
+# and no cumulative target larger than the five-year target
+stopifnot(
+  !any(duplicated(housing_targets_progress[c("geo_uid", "report_year")])),
+  all(housing_targets_progress$geo_uid %in% housing_targets$geo_uid),
+  all(housing_targets_progress$target_cumulative <=
+        housing_targets$target_5yr[match(housing_targets_progress$geo_uid, housing_targets$geo_uid)])
+)
+
+write_csv(housing_targets_progress, here("data", "housing_targets_progress.csv"))
+cat("\nWrote data/housing_targets_progress.csv:",
+    n_distinct(housing_targets_progress$geo_uid), "municipalities with at least one annual result\n")

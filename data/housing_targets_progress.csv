@@ -1,0 +1,66 @@
+geo_uid,municipality,hto_group,report_year,period_start,period_end,target_cumulative,net_new_cumulative,pct_of_target,source_type,verified_primary,source_url,note
+5909052,Abbotsford,1,1,2023-10-01,2024-09-30,1022,602,58.9,Secondary (news tracker),TRUE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5909052,Abbotsford,1,2,2024-10-01,2025-09-30,2186,1468,67.2,Primary (BC Government),TRUE,https://www2.gov.bc.ca/assets/gov/housing-and-tenancy/tools-for-government/housing-targets/city_of_abbotsford_-_year_2_housing_target_progress_report_nov_2025.pdf,NA
+5909052,Abbotsford,1,3,2025-10-01,2026-09-30,3563,2527,70.9,Secondary (news),FALSE,https://ca.news.yahoo.com/abbotsford-building-more-homes-still-120000558.html,CBC report on the third progress report
+5915011,Delta,1,1,2023-10-01,2024-09-30,514,561,109.1,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5915011,Delta,1,2,2024-10-01,2025-09-30,1098,1146,104.4,Primary (BC Government),TRUE,https://www2.gov.bc.ca/assets/gov/housing-and-tenancy/tools-for-government/housing-targets/city_of_dela_-_year_2_housing_targets_progress_report_nov_2025.pdf,NA
+5915046,District of North Vancouver,1,1,2023-10-01,2024-09-30,499,500,100.2,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5915046,District of North Vancouver,1,2,2024-10-01,2025-09-30,1021,832,81.5,Primary (BC Government),TRUE,https://www2.gov.bc.ca/assets/gov/housing-and-tenancy/tools-for-government/housing-targets/district_of_north_vancouver_-_year_2_housing_targets_progress_report_nov_2025.pdf,Year 1 by subtraction from this report is 496; the Year 1 value used (500) is from the Storeys tracker
+5933042,Kamloops,1,1,2023-10-01,2024-09-30,679,449,66.1,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5933042,Kamloops,1,2,2024-10-01,2025-09-30,1414,882,62.4,Primary (BC Government),TRUE,https://www2.gov.bc.ca/assets/gov/housing-and-tenancy/tools-for-government/housing-targets/city_of_kamploops_-_year_2_housing_targets_progress_report_nov_2025.pdf,NA
+5917030,Oak Bay,1,1,2023-10-01,2024-09-30,56,16,28.6,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5917030,Oak Bay,1,2,2024-10-01,2025-09-30,138,36,26.1,Primary (BC Government),TRUE,https://www2.gov.bc.ca/assets/gov/housing-and-tenancy/tools-for-government/housing-targets/district_of_oak_bay_-_year_2_housing_targets_prorgress_report_nov_2025.pdf,NA
+5915043,Port Moody,1,1,2023-10-01,2024-09-30,231,168,72.7,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5915043,Port Moody,1,2,2024-10-01,2025-09-30,499,645,129.3,Primary (BC Government),TRUE,https://www2.gov.bc.ca/assets/gov/housing-and-tenancy/tools-for-government/housing-targets/city_of_port_moody_-_year_2_housing_targets_progress_report_nov_2025.pdf,NA
+5915043,Port Moody,1,3,2025-10-01,2026-09-30,820,947,115.5,Secondary (news),FALSE,https://tricitiesdispatch.com/port-moody-on-track-to-hit-housing-targets/,Article reports 947 units added since 2023; Year 3 cumulative target from Ministerial Order M283/2023
+5917021,Saanich,1,1,2023-10-01,2024-09-30,440,338,76.8,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5917021,Saanich,1,2,2024-10-01,2025-09-30,1041,810,77.8,Primary (BC Government),TRUE,https://www2.gov.bc.ca/assets/gov/housing-and-tenancy/tools-for-government/housing-targets/district_of_saanich_-_year_2_housing_targets_progress_report_nov_2025.pdf,"Includes 30 Period 1 occupancy permits added in Period 2, as noted in the report"
+5917021,Saanich,1,3,2025-10-01,2026-09-30,1882,1132,60.1,Secondary (news),FALSE,https://www.timescolonist.com/local-news/saanich-has-fallen-further-behind-on-housing-targets-council-doesnt-know-if-it-matters-13058845,Year 3 alone: 315 net new units
+5915022,Vancouver,1,1,2023-10-01,2024-09-30,5202,4143,79.6,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5915022,Vancouver,1,2,2024-10-01,2025-09-30,10597,8988,84.8,Primary (BC Government),TRUE,https://www2.gov.bc.ca/assets/gov/housing-and-tenancy/tools-for-government/housing-targets/city_of_vancouver_-_year_2_housing_targets_progress_report_nov_2025.pdf,NA
+5915022,Vancouver,1,3,2025-10-01,2026-09-30,16281,14989,92.1,Primary (municipal),TRUE,https://council.vancouver.ca/20261201/documents/r1.pdf,"Year 3 alone: 6,008 net new units"
+5917034,Victoria,1,1,2023-10-01,2024-09-30,659,1477,224.1,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5917034,Victoria,1,2,2024-10-01,2025-09-30,1425,2359,165.5,Primary (BC Government),TRUE,https://www2.gov.bc.ca/assets/gov/housing-and-tenancy/tools-for-government/housing-targets/city_of_victoria_-_year_2_housing_targets_progress_report_nov_2025.pdf,NA
+5915055,West Vancouver,1,1,2023-10-01,2024-09-30,220,58,26.4,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5915055,West Vancouver,1,2,2024-10-01,2025-09-30,462,172,37.2,Primary (BC Government),TRUE,https://www2.gov.bc.ca/assets/gov/housing-and-tenancy/tools-for-government/housing-targets/district_of_west_vancouver_-_year_2_housing_target_progress_report_nov_2025.pdf,NA
+5917015,Central Saanich,2,1,2024-07-01,2025-06-30,77,314,407.8,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5917015,Central Saanich,2,2,2025-07-01,2026-06-30,167,338,202.4,Primary (municipal),TRUE,https://www.centralsaanich.ca/sites/default/files/2026-07/DCS%20BC%20Housing%20Target%20Order%20Progress%20-%20Reporting%20Period%202%20%28July%201%2C%202025%20-%20June%2030%2C%202026%29.pdf,NA
+5909020,Chilliwack,2,1,2024-07-01,2025-06-30,659,1069,162.2,Secondary (news tracker),TRUE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5909020,Chilliwack,2,2,2025-07-01,2026-06-30,1404,1781,126.9,Secondary (news),FALSE,https://fraservalleytoday.ca/2026/08/06/chilliwack-officials-protest-provincial-housing-mandate-say-theres-been-no-acceptable-outcome/,Council received the Year 2 report on 4 Aug 2026
+5915051,City of North Vancouver,2,1,2024-07-01,2025-06-30,581,547,94.1,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5915051,City of North Vancouver,2,2,2025-07-01,2026-06-30,1190,1385,116.4,Primary (municipal),TRUE,https://www.cnv.org/Community-Environment/Housing/Housing-Target-Report,NA
+5917040,Esquimalt,2,1,2024-07-01,2025-06-30,81,369,455.6,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5917040,Esquimalt,2,2,2025-07-01,2026-06-30,185,989,534.6,Primary (municipal),TRUE,https://www.esquimalt.ca/media/file/housing-target-progress-report-2026,NA
+5935010,Kelowna,2,1,2024-07-01,2025-06-30,1363,3467,254.4,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5935010,Kelowna,2,2,2025-07-01,2026-06-30,2856,6384,223.5,Primary (municipal),TRUE,https://www.kelowna.ca/node/602772,NA
+5915075,Maple Ridge,2,1,2024-07-01,2025-06-30,612,751,122.7,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5915075,Maple Ridge,2,2,2025-07-01,2026-06-30,1284,1272,99.1,Primary (municipal),TRUE,https://www.mapleridge.ca/HousingTarget,NA
+5921007,Nanaimo,2,1,2024-07-01,2025-06-30,783,875,111.7,Secondary (news tracker),TRUE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5921007,Nanaimo,2,2,2025-07-01,2026-06-30,1618,1728,106.8,Primary (municipal),TRUE,https://www.nanaimo.ca/docs/property-development/community-planning/housing/atta_c260720_housingtargetprogressreport.pdf,NA
+5917010,Sidney,2,1,2024-07-01,2025-06-30,90,90,100,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5917010,Sidney,2,2,2025-07-01,2026-06-30,181,99,54.7,Primary (municipal),TRUE,https://www.sidney.ca/?p=11376,NA
+5915004,Surrey,2,1,2024-07-01,2025-06-30,4233,6488,153.3,Secondary (news tracker),FALSE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5915004,Surrey,2,2,2025-07-01,2026-06-30,8872,11795,132.9,Primary (municipal),TRUE,https://www.surrey.ca/news-events/news/surrey-exceeds-housing-targets-ahead-of-schedule-over-13800-units-issued,"Cumulative calculated as Year 1 (6,488) plus Year 2 (5,307) as reported by the City"
+5915007,White Rock,2,1,2024-07-01,2025-06-30,189,133,70.4,Secondary (news tracker),TRUE,https://storeys.com/bc-housing-supply-targets-progress-tracker/,NA
+5915007,White Rock,2,2,2025-07-01,2026-06-30,387,307,79.3,Secondary (news),FALSE,https://www.delta-optimist.com/local-news/white-rock-falling-short-meeting-provinces-imposed-housing-target-12826276,Cumulative calculated as Year 1 (133) plus Year 2 (174); article reports 79.3% of the cumulative target
+5915002,City of Langley,3,1,2024-08-01,2025-07-31,251,533,212.4,Primary (BC Government),TRUE,https://news.gov.bc.ca/releases/2025HMA0116-001177,NA
+5917041,Colwood,3,1,2024-08-01,2025-07-31,178,397,223,Primary (BC Government),TRUE,https://news.gov.bc.ca/releases/2025HMA0116-001177,NA
+5917041,Colwood,3,2,2025-08-01,2026-07-31,359,896,249.6,Secondary (news),FALSE,https://goldstreamgazette.com/2026/09/29/colwood-pushes-for-b-c-infrastructure-support-as-housing-target-hits-95/,NA
+5909056,Mission,3,1,2024-08-01,2025-07-31,211,314,148.8,Primary (BC Government),TRUE,https://news.gov.bc.ca/releases/2025HMA0116-001177,NA
+5915029,New Westminster,3,1,2024-08-01,2025-07-31,656,1175,179.1,Primary (BC Government),TRUE,https://news.gov.bc.ca/releases/2025HMA0116-001177,NA
+5915029,New Westminster,3,2,2025-08-01,2026-07-31,1388,1786,128.7,Primary (municipal),TRUE,https://www.newwestcity.ca/new-provincial-housing-legislation/housing-supply-act-and-target-order,NA
+5919008,North Cowichan,3,1,2024-08-01,2025-07-31,191,141,73.8,Primary (BC Government),TRUE,https://news.gov.bc.ca/releases/2025HMA0116-001177,NA
+5919008,North Cowichan,3,2,2025-08-01,2026-07-31,401,540,134.7,Primary (municipal),TRUE,https://www.civicinfo.bc.ca/news?newsid=10007,Municipal news release
+5917005,North Saanich,3,1,2024-08-01,2025-07-31,60,12,20,Primary (BC Government),TRUE,https://news.gov.bc.ca/releases/2025HMA0116-001177,NA
+5915039,Port Coquitlam,3,1,2024-08-01,2025-07-31,343,191,55.7,Primary (BC Government),TRUE,https://news.gov.bc.ca/releases/2025HMA0116-001177,NA
+5915039,Port Coquitlam,3,2,2025-08-01,2026-07-31,724,527,72.8,Secondary (news),FALSE,https://tricitiesdispatch.com/?p=17823,NA
+5953023,Prince George,3,1,2024-08-01,2025-07-31,273,284,104,Primary (BC Government),TRUE,https://news.gov.bc.ca/releases/2025HMA0116-001177,NA
+5953023,Prince George,3,2,2025-08-01,2026-07-31,575,663,115.3,Primary (municipal),TRUE,https://www.civicinfo.bc.ca/news?newsid=9994,Municipal news release; Year 2 cumulative target = 273 + 302
+5917047,View Royal,3,1,2024-08-01,2025-07-31,99,260,262.6,Primary (BC Government),TRUE,https://news.gov.bc.ca/releases/2025HMA0116-001177,NA
+5917047,View Royal,3,2,2025-08-01,2026-07-31,204,595,291.7,Primary (municipal),TRUE,https://www.viewroyal.ca/assets/Business~and~Development/Community~Planning/Housing~Target~Reports/2%20Housing%20Target%20Report.pdf,NA
+5935029,West Kelowna,3,1,2024-08-01,2025-07-31,289,331,114.5,Primary (BC Government),TRUE,https://news.gov.bc.ca/releases/2025HMA0116-001177,NA
+5935029,West Kelowna,3,2,2025-08-01,2026-07-31,633,506,79.9,Secondary (news),FALSE,https://kelownacapnews.com/2026/11/16/west-kelowna-shy-of-provincial-housing-targets/,Kelowna Daily Courier reports 505; check the 10 Nov 2026 staff report
+5915015,Richmond,4,1,2025-09-01,2026-08-31,1013,2582,254.9,Primary (municipal),TRUE,https://citycouncil.richmond.ca/agendafiles/Open_GP_10-19-2026.pdf,"Council agenda, 19 Oct 2026"
+5931006,Squamish,4,1,2025-09-01,2026-08-31,160,427,266.9,Secondary (news),FALSE,https://squamishvoters.com/,Third-party council summary; check the 24 Nov 2026 council report
+5915001,Township of Langley,4,1,2025-09-01,2026-08-31,989,1516,153.3,Secondary (news),FALSE,https://langleyadvancetimes.com/2026/11/20/langley-township-sees-1500-homes-built-in-past-year/,NA
+5937014,Vernon,4,1,2025-09-01,2026-08-31,277,468,169,Secondary (news),FALSE,https://www.castanet.net/news/Vernon/637413/Vernon-beats-provincial-housing-target-but-report-warns-of-affordable-housing-slowdown,NA

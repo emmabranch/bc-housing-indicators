@@ -1650,46 +1650,71 @@ geo_uid,geo_name,geo_level,hto_group,indicator_id,year,value,quality
 5935029,West Kelowna,Municipality,3,COMPL_RATE,2025,15.2,
 5937014,Vernon,Municipality,4,COMPL_RATE,2025,13,
 5953023,Prince George,Municipality,3,COMPL_RATE,2025,11.4,
-5907041,Penticton,Municipality,4,HTO_Y1,2026,,"Secondary source, not independently verified"
-5909020,Chilliwack,Municipality,2,HTO_Y1,2025,162.2,Verified against primary source
-5909052,Abbotsford,Municipality,1,HTO_Y1,2024,58.9,Verified against primary source
-5909056,Mission,Municipality,3,HTO_Y1,2025,148.8,Verified against primary source
-5915001,Township of Langley,Municipality,4,HTO_Y1,2026,,"Secondary source, not independently verified"
-5915002,City of Langley,Municipality,3,HTO_Y1,2025,212.4,Verified against primary source
-5915004,Surrey,Municipality,2,HTO_Y1,2025,153.3,"Secondary source, not independently verified"
-5915007,White Rock,Municipality,2,HTO_Y1,2025,70.4,Verified against primary source
-5915011,Delta,Municipality,1,HTO_Y1,2024,109.1,"Secondary source, not independently verified"
-5915015,Richmond,Municipality,4,HTO_Y1,2026,,"Secondary source, not independently verified"
-5915022,Vancouver,Municipality,1,HTO_Y1,2024,79.6,"Secondary source, not independently verified"
-5915025,Burnaby,Municipality,4,HTO_Y1,2026,,"Secondary source, not independently verified"
-5915029,New Westminster,Municipality,3,HTO_Y1,2025,179.1,Verified against primary source
-5915034,Coquitlam,Municipality,4,HTO_Y1,2026,,"Secondary source, not independently verified"
-5915039,Port Coquitlam,Municipality,3,HTO_Y1,2025,55.7,Verified against primary source
-5915043,Port Moody,Municipality,1,HTO_Y1,2024,72.7,"Secondary source, not independently verified"
-5915046,District of North Vancouver,Municipality,1,HTO_Y1,2024,100.2,"Secondary source, not independently verified"
-5915051,City of North Vancouver,Municipality,2,HTO_Y1,2025,94.1,"Secondary source, not independently verified"
-5915055,West Vancouver,Municipality,1,HTO_Y1,2024,26.4,"Secondary source, not independently verified"
-5915070,Pitt Meadows,Municipality,4,HTO_Y1,2026,,"Secondary source, not independently verified"
-5915075,Maple Ridge,Municipality,2,HTO_Y1,2025,122.7,"Secondary source, not independently verified"
-5917005,North Saanich,Municipality,3,HTO_Y1,2025,20,Verified against primary source
-5917010,Sidney,Municipality,2,HTO_Y1,2025,100,"Secondary source, not independently verified"
-5917015,Central Saanich,Municipality,2,HTO_Y1,2025,407.8,"Secondary source, not independently verified"
-5917021,Saanich,Municipality,1,HTO_Y1,2024,76.8,"Secondary source, not independently verified"
-5917030,Oak Bay,Municipality,1,HTO_Y1,2024,28.6,"Secondary source, not independently verified"
-5917034,Victoria,Municipality,1,HTO_Y1,2024,224.1,"Secondary source, not independently verified"
-5917040,Esquimalt,Municipality,2,HTO_Y1,2025,455.6,"Secondary source, not independently verified"
-5917041,Colwood,Municipality,3,HTO_Y1,2025,223,Verified against primary source
-5917044,Langford,Municipality,4,HTO_Y1,2026,,"Secondary source, not independently verified"
-5917047,View Royal,Municipality,3,HTO_Y1,2025,262.6,Verified against primary source
-5919008,North Cowichan,Municipality,3,HTO_Y1,2025,73.8,Verified against primary source
-5921007,Nanaimo,Municipality,2,HTO_Y1,2025,111.7,Verified against primary source
-5926010,Courtenay,Municipality,4,HTO_Y1,2026,,"Secondary source, not independently verified"
-5931006,Squamish,Municipality,4,HTO_Y1,2026,,"Secondary source, not independently verified"
-5933042,Kamloops,Municipality,1,HTO_Y1,2024,66.1,"Secondary source, not independently verified"
-5935010,Kelowna,Municipality,2,HTO_Y1,2025,254.4,"Secondary source, not independently verified"
-5935029,West Kelowna,Municipality,3,HTO_Y1,2025,114.5,Verified against primary source
-5937014,Vernon,Municipality,4,HTO_Y1,2026,,"Secondary source, not independently verified"
-5953023,Prince George,Municipality,3,HTO_Y1,2025,104,Verified against primary source
+5909020,Chilliwack,Municipality,2,HTO,2025,162.2,Verified against primary source
+5909020,Chilliwack,Municipality,2,HTO,2026,126.9,"Secondary source, not independently verified"
+5909052,Abbotsford,Municipality,1,HTO,2024,58.9,Verified against primary source
+5909052,Abbotsford,Municipality,1,HTO,2025,67.2,Verified against primary source
+5909052,Abbotsford,Municipality,1,HTO,2026,70.9,"Secondary source, not independently verified"
+5909056,Mission,Municipality,3,HTO,2025,148.8,Verified against primary source
+5915001,Township of Langley,Municipality,4,HTO,2026,153.3,"Secondary source, not independently verified"
+5915002,City of Langley,Municipality,3,HTO,2025,212.4,Verified against primary source
+5915004,Surrey,Municipality,2,HTO,2025,153.3,"Secondary source, not independently verified"
+5915004,Surrey,Municipality,2,HTO,2026,132.9,Verified against primary source
+5915007,White Rock,Municipality,2,HTO,2025,70.4,Verified against primary source
+5915007,White Rock,Municipality,2,HTO,2026,79.3,"Secondary source, not independently verified"
+5915011,Delta,Municipality,1,HTO,2024,109.1,"Secondary source, not independently verified"
+5915011,Delta,Municipality,1,HTO,2025,104.4,Verified against primary source
+5915015,Richmond,Municipality,4,HTO,2026,254.9,Verified against primary source
+5915022,Vancouver,Municipality,1,HTO,2024,79.6,"Secondary source, not independently verified"
+5915022,Vancouver,Municipality,1,HTO,2025,84.8,Verified against primary source
+5915022,Vancouver,Municipality,1,HTO,2026,92.1,Verified against primary source
+5915029,New Westminster,Municipality,3,HTO,2025,179.1,Verified against primary source
+5915029,New Westminster,Municipality,3,HTO,2026,128.7,Verified against primary source
+5915039,Port Coquitlam,Municipality,3,HTO,2025,55.7,Verified against primary source
+5915039,Port Coquitlam,Municipality,3,HTO,2026,72.8,"Secondary source, not independently verified"
+5915043,Port Moody,Municipality,1,HTO,2024,72.7,"Secondary source, not independently verified"
+5915043,Port Moody,Municipality,1,HTO,2025,129.3,Verified against primary source
+5915043,Port Moody,Municipality,1,HTO,2026,115.5,"Secondary source, not independently verified"
+5915046,District of North Vancouver,Municipality,1,HTO,2024,100.2,"Secondary source, not independently verified"
+5915046,District of North Vancouver,Municipality,1,HTO,2025,81.5,Verified against primary source
+5915051,City of North Vancouver,Municipality,2,HTO,2025,94.1,"Secondary source, not independently verified"
+5915051,City of North Vancouver,Municipality,2,HTO,2026,116.4,Verified against primary source
+5915055,West Vancouver,Municipality,1,HTO,2024,26.4,"Secondary source, not independently verified"
+5915055,West Vancouver,Municipality,1,HTO,2025,37.2,Verified against primary source
+5915075,Maple Ridge,Municipality,2,HTO,2025,122.7,"Secondary source, not independently verified"
+5915075,Maple Ridge,Municipality,2,HTO,2026,99.1,Verified against primary source
+5917005,North Saanich,Municipality,3,HTO,2025,20,Verified against primary source
+5917010,Sidney,Municipality,2,HTO,2025,100,"Secondary source, not independently verified"
+5917010,Sidney,Municipality,2,HTO,2026,54.7,Verified against primary source
+5917015,Central Saanich,Municipality,2,HTO,2025,407.8,"Secondary source, not independently verified"
+5917015,Central Saanich,Municipality,2,HTO,2026,202.4,Verified against primary source
+5917021,Saanich,Municipality,1,HTO,2024,76.8,"Secondary source, not independently verified"
+5917021,Saanich,Municipality,1,HTO,2025,77.8,Verified against primary source
+5917021,Saanich,Municipality,1,HTO,2026,60.1,"Secondary source, not independently verified"
+5917030,Oak Bay,Municipality,1,HTO,2024,28.6,"Secondary source, not independently verified"
+5917030,Oak Bay,Municipality,1,HTO,2025,26.1,Verified against primary source
+5917034,Victoria,Municipality,1,HTO,2024,224.1,"Secondary source, not independently verified"
+5917034,Victoria,Municipality,1,HTO,2025,165.5,Verified against primary source
+5917040,Esquimalt,Municipality,2,HTO,2025,455.6,"Secondary source, not independently verified"
+5917040,Esquimalt,Municipality,2,HTO,2026,534.6,Verified against primary source
+5917041,Colwood,Municipality,3,HTO,2025,223,Verified against primary source
+5917041,Colwood,Municipality,3,HTO,2026,249.6,"Secondary source, not independently verified"
+5917047,View Royal,Municipality,3,HTO,2025,262.6,Verified against primary source
+5917047,View Royal,Municipality,3,HTO,2026,291.7,Verified against primary source
+5919008,North Cowichan,Municipality,3,HTO,2025,73.8,Verified against primary source
+5919008,North Cowichan,Municipality,3,HTO,2026,134.7,Verified against primary source
+5921007,Nanaimo,Municipality,2,HTO,2025,111.7,Verified against primary source
+5921007,Nanaimo,Municipality,2,HTO,2026,106.8,Verified against primary source
+5931006,Squamish,Municipality,4,HTO,2026,266.9,"Secondary source, not independently verified"
+5933042,Kamloops,Municipality,1,HTO,2024,66.1,"Secondary source, not independently verified"
+5933042,Kamloops,Municipality,1,HTO,2025,62.4,Verified against primary source
+5935010,Kelowna,Municipality,2,HTO,2025,254.4,"Secondary source, not independently verified"
+5935010,Kelowna,Municipality,2,HTO,2026,223.5,Verified against primary source
+5935029,West Kelowna,Municipality,3,HTO,2025,114.5,Verified against primary source
+5935029,West Kelowna,Municipality,3,HTO,2026,79.9,"Secondary source, not independently verified"
+5937014,Vernon,Municipality,4,HTO,2026,169,"Secondary source, not independently verified"
+5953023,Prince George,Municipality,3,HTO,2025,104,Verified against primary source
+5953023,Prince George,Municipality,3,HTO,2026,115.3,Verified against primary source
 59,British Columbia,Province,,RENT_AVG,1990,568,Excellent
 59,British Columbia,Province,,RENT_AVG,1991,587,Excellent
 59,British Columbia,Province,,RENT_AVG,1992,601,Excellent

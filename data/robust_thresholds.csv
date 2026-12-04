@@ -2,180 +2,180 @@ geo_uid,geo_name,indicator_id,latest_value,comparator_value,status,status_strict
 5909052,Abbotsford,CHN_ALL,10,13.4,Green,Green,Green,Green,TRUE
 5909052,Abbotsford,CHN_RENT,20.7,24.7,Green,Green,Green,Green,TRUE
 5909052,Abbotsford,COMPL_RATE,12.6,19.2,Red,Red,Red,Amber,FALSE
-5909052,Abbotsford,HTO_Y1,58.9,100,Red,Red,Red,Red,TRUE
+5909052,Abbotsford,HTO,70.9,100,Red,Red,Red,Amber,FALSE
 5909052,Abbotsford,UNAFF_RENT,33.4,37.8,Green,Green,Green,Green,TRUE
 5909052,Abbotsford,VAC,2.8,3,Amber,Amber,Amber,Green,FALSE
 5915011,Delta,CHN_ALL,11.2,13.4,Green,Green,Green,Green,TRUE
 5915011,Delta,CHN_RENT,23.6,24.7,Green,Green,Green,Green,TRUE
 5915011,Delta,COMPL_RATE,9.9,19.2,Red,Red,Red,Red,TRUE
-5915011,Delta,HTO_Y1,109.1,100,Green,Amber,Green,Green,FALSE
+5915011,Delta,HTO,104.4,100,Green,Amber,Green,Green,FALSE
 5915011,Delta,UNAFF_RENT,33.1,37.8,Green,Green,Green,Green,TRUE
 5915011,Delta,VAC,1.5,3,Red,Red,Red,Amber,FALSE
 5915046,District of North Vancouver,CHN_ALL,11.5,13.4,Green,Green,Green,Green,TRUE
 5915046,District of North Vancouver,CHN_RENT,23.5,24.7,Green,Green,Green,Green,TRUE
 5915046,District of North Vancouver,COMPL_RATE,13.4,19.2,Red,Red,Red,Amber,FALSE
-5915046,District of North Vancouver,HTO_Y1,100.2,100,Green,Amber,Green,Green,FALSE
+5915046,District of North Vancouver,HTO,81.5,100,Amber,Red,Amber,Amber,FALSE
 5915046,District of North Vancouver,UNAFF_RENT,42.1,37.8,Red,Red,Red,Red,TRUE
 5915046,District of North Vancouver,VAC,3.3,3,Green,Amber,Green,Green,FALSE
 5933042,Kamloops,CHN_ALL,9.7,13.4,Green,Green,Green,Green,TRUE
 5933042,Kamloops,CHN_RENT,23.1,24.7,Green,Green,Green,Green,TRUE
 5933042,Kamloops,COMPL_RATE,8.2,19.2,Red,Red,Red,Red,TRUE
-5933042,Kamloops,HTO_Y1,66.1,100,Red,Red,Red,Amber,FALSE
+5933042,Kamloops,HTO,62.4,100,Red,Red,Red,Red,TRUE
 5933042,Kamloops,UNAFF_RENT,36.9,37.8,Green,Amber,Green,Green,FALSE
 5933042,Kamloops,VAC,1.2,3,Red,Red,Red,Red,TRUE
 5917030,Oak Bay,CHN_ALL,9.8,13.4,Green,Green,Green,Green,TRUE
 5917030,Oak Bay,CHN_RENT,25.1,24.7,Amber,Amber,Amber,Green,FALSE
 5917030,Oak Bay,COMPL_RATE,3.8,19.2,Red,Red,Red,Red,TRUE
-5917030,Oak Bay,HTO_Y1,28.6,100,Red,Red,Red,Red,TRUE
+5917030,Oak Bay,HTO,26.1,100,Red,Red,Red,Red,TRUE
 5917030,Oak Bay,UNAFF_RENT,45.3,37.8,Red,Red,Red,Red,TRUE
 5917030,Oak Bay,VAC,2.3,3,Amber,Red,Amber,Amber,FALSE
 5915043,Port Moody,CHN_ALL,10.8,13.4,Green,Green,Green,Green,TRUE
 5915043,Port Moody,CHN_RENT,19.4,24.7,Green,Green,Green,Green,TRUE
 5915043,Port Moody,COMPL_RATE,28.2,19.2,Green,Green,Green,Green,TRUE
-5915043,Port Moody,HTO_Y1,72.7,100,Red,Red,Red,Amber,FALSE
+5915043,Port Moody,HTO,115.5,100,Green,Green,Green,Green,TRUE
 5915043,Port Moody,UNAFF_RENT,29.6,37.8,Green,Green,Green,Green,TRUE
 5915043,Port Moody,VAC,2.4,3,Amber,Red,Amber,Amber,FALSE
 5917021,Saanich,CHN_ALL,10.3,13.4,Green,Green,Green,Green,TRUE
 5917021,Saanich,CHN_RENT,20.8,24.7,Green,Green,Green,Green,TRUE
 5917021,Saanich,COMPL_RATE,8.8,19.2,Red,Red,Red,Red,TRUE
-5917021,Saanich,HTO_Y1,76.8,100,Amber,Red,Amber,Amber,FALSE
+5917021,Saanich,HTO,60.1,100,Red,Red,Red,Red,TRUE
 5917021,Saanich,UNAFF_RENT,39.1,37.8,Amber,Red,Amber,Amber,FALSE
 5917021,Saanich,VAC,3.3,3,Green,Amber,Green,Green,FALSE
 5915022,Vancouver,CHN_ALL,19,13.4,Red,Red,Red,Red,TRUE
 5915022,Vancouver,CHN_RENT,25.7,24.7,Amber,Amber,Amber,Green,FALSE
 5915022,Vancouver,COMPL_RATE,17.7,19.2,Amber,Amber,Amber,Green,FALSE
-5915022,Vancouver,HTO_Y1,79.6,100,Amber,Red,Amber,Amber,FALSE
+5915022,Vancouver,HTO,92.1,100,Amber,Amber,Amber,Green,FALSE
 5915022,Vancouver,UNAFF_RENT,39.4,37.8,Amber,Red,Amber,Amber,FALSE
 5915022,Vancouver,VAC,2.7,3,Amber,Amber,Amber,Green,FALSE
 5917034,Victoria,CHN_ALL,19.4,13.4,Red,Red,Red,Red,TRUE
 5917034,Victoria,CHN_RENT,26.8,24.7,Red,Red,Red,Amber,FALSE
 5917034,Victoria,COMPL_RATE,22,19.2,Green,Green,Green,Green,TRUE
-5917034,Victoria,HTO_Y1,224.1,100,Green,Green,Green,Green,TRUE
+5917034,Victoria,HTO,165.5,100,Green,Green,Green,Green,TRUE
 5917034,Victoria,UNAFF_RENT,42.2,37.8,Red,Red,Red,Red,TRUE
 5917034,Victoria,VAC,3.2,3,Green,Amber,Green,Green,FALSE
 5915055,West Vancouver,CHN_ALL,15.9,13.4,Red,Red,Red,Amber,FALSE
 5915055,West Vancouver,CHN_RENT,31.3,24.7,Red,Red,Red,Red,TRUE
 5915055,West Vancouver,COMPL_RATE,12,19.2,Red,Red,Red,Red,TRUE
-5915055,West Vancouver,HTO_Y1,26.4,100,Red,Red,Red,Red,TRUE
+5915055,West Vancouver,HTO,37.2,100,Red,Red,Red,Red,TRUE
 5915055,West Vancouver,UNAFF_RENT,56,37.8,Red,Red,Red,Red,TRUE
 5915055,West Vancouver,VAC,1.6,3,Red,Red,Red,Amber,FALSE
 5917015,Central Saanich,CHN_ALL,7.7,13.4,Green,Green,Green,Green,TRUE
 5917015,Central Saanich,CHN_RENT,20.7,24.7,Green,Green,Green,Green,TRUE
 5917015,Central Saanich,COMPL_RATE,21.8,19.2,Green,Green,Green,Green,TRUE
-5917015,Central Saanich,HTO_Y1,407.8,100,Green,Green,Green,Green,TRUE
+5917015,Central Saanich,HTO,202.4,100,Green,Green,Green,Green,TRUE
 5917015,Central Saanich,UNAFF_RENT,35,37.8,Green,Green,Green,Green,TRUE
 5917015,Central Saanich,VAC,3.8,3,Green,Green,Green,Green,TRUE
 5909020,Chilliwack,CHN_ALL,10.1,13.4,Green,Green,Green,Green,TRUE
 5909020,Chilliwack,CHN_RENT,25.1,24.7,Amber,Amber,Amber,Green,FALSE
 5909020,Chilliwack,COMPL_RATE,16.8,19.2,Amber,Amber,Amber,Amber,TRUE
-5909020,Chilliwack,HTO_Y1,162.2,100,Green,Green,Green,Green,TRUE
+5909020,Chilliwack,HTO,126.9,100,Green,Green,Green,Green,TRUE
 5909020,Chilliwack,UNAFF_RENT,38.5,37.8,Amber,Amber,Amber,Green,FALSE
 5909020,Chilliwack,VAC,3.1,3,Green,Amber,Green,Green,FALSE
 5915051,City of North Vancouver,CHN_ALL,19,13.4,Red,Red,Red,Red,TRUE
 5915051,City of North Vancouver,CHN_RENT,29.1,24.7,Red,Red,Red,Red,TRUE
 5915051,City of North Vancouver,COMPL_RATE,24.9,19.2,Green,Green,Green,Green,TRUE
-5915051,City of North Vancouver,HTO_Y1,94.1,100,Amber,Amber,Amber,Green,FALSE
+5915051,City of North Vancouver,HTO,116.4,100,Green,Green,Green,Green,TRUE
 5915051,City of North Vancouver,UNAFF_RENT,43,37.8,Red,Red,Red,Red,TRUE
 5915051,City of North Vancouver,VAC,2.9,3,Amber,Amber,Amber,Green,FALSE
 5917040,Esquimalt,CHN_ALL,18.1,13.4,Red,Red,Red,Red,TRUE
 5917040,Esquimalt,CHN_RENT,28.5,24.7,Red,Red,Red,Red,TRUE
 5917040,Esquimalt,COMPL_RATE,33.4,19.2,Green,Green,Green,Green,TRUE
-5917040,Esquimalt,HTO_Y1,455.6,100,Green,Green,Green,Green,TRUE
+5917040,Esquimalt,HTO,534.6,100,Green,Green,Green,Green,TRUE
 5917040,Esquimalt,UNAFF_RENT,36.3,37.8,Green,Green,Green,Green,TRUE
 5917040,Esquimalt,VAC,2.9,3,Amber,Amber,Amber,Green,FALSE
 5935010,Kelowna,CHN_ALL,9.3,13.4,Green,Green,Green,Green,TRUE
 5935010,Kelowna,CHN_RENT,17.8,24.7,Green,Green,Green,Green,TRUE
 5935010,Kelowna,COMPL_RATE,33.4,19.2,Green,Green,Green,Green,TRUE
-5935010,Kelowna,HTO_Y1,254.4,100,Green,Green,Green,Green,TRUE
+5935010,Kelowna,HTO,223.5,100,Green,Green,Green,Green,TRUE
 5935010,Kelowna,UNAFF_RENT,44.2,37.8,Red,Red,Red,Red,TRUE
 5935010,Kelowna,VAC,6.9,3,Green,Green,Green,Green,TRUE
 5915075,Maple Ridge,CHN_ALL,12.9,13.4,Green,Amber,Green,Green,FALSE
 5915075,Maple Ridge,CHN_RENT,30,24.7,Red,Red,Red,Red,TRUE
 5915075,Maple Ridge,COMPL_RATE,18.4,19.2,Amber,Amber,Amber,Green,FALSE
-5915075,Maple Ridge,HTO_Y1,122.7,100,Green,Green,Green,Green,TRUE
+5915075,Maple Ridge,HTO,99.1,100,Amber,Amber,Amber,Green,FALSE
 5915075,Maple Ridge,UNAFF_RENT,35.8,37.8,Green,Green,Green,Green,TRUE
 5915075,Maple Ridge,VAC,2.3,3,Amber,Red,Amber,Amber,FALSE
 5921007,Nanaimo,CHN_ALL,11.9,13.4,Green,Green,Green,Green,TRUE
 5921007,Nanaimo,CHN_RENT,24.2,24.7,Green,Amber,Green,Green,FALSE
 5921007,Nanaimo,COMPL_RATE,20.3,19.2,Green,Amber,Green,Green,FALSE
-5921007,Nanaimo,HTO_Y1,111.7,100,Green,Green,Green,Green,TRUE
+5921007,Nanaimo,HTO,106.8,100,Green,Amber,Green,Green,FALSE
 5921007,Nanaimo,UNAFF_RENT,40.7,37.8,Red,Red,Red,Amber,FALSE
 5921007,Nanaimo,VAC,2.2,3,Amber,Red,Amber,Amber,FALSE
 5917010,Sidney,CHN_ALL,12,13.4,Green,Green,Green,Green,TRUE
 5917010,Sidney,CHN_RENT,27.7,24.7,Red,Red,Red,Amber,FALSE
 5917010,Sidney,COMPL_RATE,14.2,19.2,Red,Red,Red,Amber,FALSE
-5917010,Sidney,HTO_Y1,100,100,Green,Amber,Green,Green,FALSE
+5917010,Sidney,HTO,54.7,100,Red,Red,Red,Red,TRUE
 5917010,Sidney,UNAFF_RENT,43.5,37.8,Red,Red,Red,Red,TRUE
 5917010,Sidney,VAC,4.7,3,Green,Green,Green,Green,TRUE
 5915004,Surrey,CHN_ALL,15.4,13.4,Amber,Red,Amber,Amber,FALSE
 5915004,Surrey,CHN_RENT,27.6,24.7,Red,Red,Red,Amber,FALSE
 5915004,Surrey,COMPL_RATE,27.1,19.2,Green,Green,Green,Green,TRUE
-5915004,Surrey,HTO_Y1,153.3,100,Green,Green,Green,Green,TRUE
+5915004,Surrey,HTO,132.9,100,Green,Green,Green,Green,TRUE
 5915004,Surrey,UNAFF_RENT,30.9,37.8,Green,Green,Green,Green,TRUE
 5915004,Surrey,VAC,4.3,3,Green,Green,Green,Green,TRUE
 5915007,White Rock,CHN_ALL,21.1,13.4,Red,Red,Red,Red,TRUE
 5915007,White Rock,CHN_RENT,37,24.7,Red,Red,Red,Red,TRUE
 5915007,White Rock,COMPL_RATE,14.4,19.2,Amber,Red,Amber,Amber,FALSE
-5915007,White Rock,HTO_Y1,70.4,100,Red,Red,Red,Amber,FALSE
+5915007,White Rock,HTO,79.3,100,Amber,Red,Amber,Amber,FALSE
 5915007,White Rock,UNAFF_RENT,47.3,37.8,Red,Red,Red,Red,TRUE
 5915007,White Rock,VAC,5.1,3,Green,Green,Green,Green,TRUE
 5915002,City of Langley,CHN_ALL,21.3,13.4,Red,Red,Red,Red,TRUE
 5915002,City of Langley,CHN_RENT,35.8,24.7,Red,Red,Red,Red,TRUE
 5915002,City of Langley,COMPL_RATE,30.9,19.2,Green,Green,Green,Green,TRUE
-5915002,City of Langley,HTO_Y1,212.4,100,Green,Green,Green,Green,TRUE
+5915002,City of Langley,HTO,212.4,100,Green,Green,Green,Green,TRUE
 5915002,City of Langley,UNAFF_RENT,37,37.8,Green,Amber,Green,Green,FALSE
 5915002,City of Langley,VAC,2.4,3,Amber,Red,Amber,Amber,FALSE
 5917041,Colwood,CHN_ALL,7.6,13.4,Green,Green,Green,Green,TRUE
 5917041,Colwood,CHN_RENT,17.2,24.7,Green,Green,Green,Green,TRUE
 5917041,Colwood,COMPL_RATE,55.3,19.2,Green,Green,Green,Green,TRUE
-5917041,Colwood,HTO_Y1,223,100,Green,Green,Green,Green,TRUE
+5917041,Colwood,HTO,249.6,100,Green,Green,Green,Green,TRUE
 5917041,Colwood,UNAFF_RENT,29.1,37.8,Green,Green,Green,Green,TRUE
 5917041,Colwood,VAC,0,3,Red,Red,Red,Red,TRUE
 5909056,Mission,CHN_ALL,9,13.4,Green,Green,Green,Green,TRUE
 5909056,Mission,CHN_RENT,21.5,24.7,Green,Green,Green,Green,TRUE
 5909056,Mission,COMPL_RATE,30.4,19.2,Green,Green,Green,Green,TRUE
-5909056,Mission,HTO_Y1,148.8,100,Green,Green,Green,Green,TRUE
+5909056,Mission,HTO,148.8,100,Green,Green,Green,Green,TRUE
 5909056,Mission,UNAFF_RENT,32.5,37.8,Green,Green,Green,Green,TRUE
 5909056,Mission,VAC,5.3,3,Green,Green,Green,Green,TRUE
 5915029,New Westminster,CHN_ALL,20,13.4,Red,Red,Red,Red,TRUE
 5915029,New Westminster,CHN_RENT,30.3,24.7,Red,Red,Red,Red,TRUE
 5915029,New Westminster,COMPL_RATE,22.8,19.2,Green,Green,Green,Green,TRUE
-5915029,New Westminster,HTO_Y1,179.1,100,Green,Green,Green,Green,TRUE
+5915029,New Westminster,HTO,128.7,100,Green,Green,Green,Green,TRUE
 5915029,New Westminster,UNAFF_RENT,36.2,37.8,Green,Green,Green,Green,TRUE
 5915029,New Westminster,VAC,5.8,3,Green,Green,Green,Green,TRUE
 5919008,North Cowichan,CHN_ALL,8,13.4,Green,Green,Green,Green,TRUE
 5919008,North Cowichan,CHN_RENT,21.4,24.7,Green,Green,Green,Green,TRUE
 5919008,North Cowichan,COMPL_RATE,16.6,19.2,Amber,Amber,Amber,Amber,TRUE
-5919008,North Cowichan,HTO_Y1,73.8,100,Red,Red,Red,Amber,FALSE
+5919008,North Cowichan,HTO,134.7,100,Green,Green,Green,Green,TRUE
 5919008,North Cowichan,UNAFF_RENT,33.5,37.8,Green,Green,Green,Green,TRUE
 5919008,North Cowichan,VAC,3.9,3,Green,Green,Green,Green,TRUE
 5917005,North Saanich,CHN_ALL,5.8,13.4,Green,Green,Green,Green,TRUE
 5917005,North Saanich,CHN_RENT,22.6,24.7,Green,Green,Green,Green,TRUE
 5917005,North Saanich,COMPL_RATE,4.7,19.2,Red,Red,Red,Red,TRUE
-5917005,North Saanich,HTO_Y1,20,100,Red,Red,Red,Red,TRUE
+5917005,North Saanich,HTO,20,100,Red,Red,Red,Red,TRUE
 5917005,North Saanich,UNAFF_RENT,32.8,37.8,Green,Green,Green,Green,TRUE
 5915039,Port Coquitlam,CHN_ALL,13.1,13.4,Green,Amber,Green,Green,FALSE
 5915039,Port Coquitlam,CHN_RENT,28.7,24.7,Red,Red,Red,Red,TRUE
 5915039,Port Coquitlam,COMPL_RATE,9.6,19.2,Red,Red,Red,Red,TRUE
-5915039,Port Coquitlam,HTO_Y1,55.7,100,Red,Red,Red,Red,TRUE
+5915039,Port Coquitlam,HTO,72.8,100,Red,Red,Red,Amber,FALSE
 5915039,Port Coquitlam,UNAFF_RENT,35.1,37.8,Green,Green,Green,Green,TRUE
 5915039,Port Coquitlam,VAC,3.8,3,Green,Green,Green,Green,TRUE
 5953023,Prince George,CHN_ALL,7.1,13.4,Green,Green,Green,Green,TRUE
 5953023,Prince George,CHN_RENT,17,24.7,Green,Green,Green,Green,TRUE
 5953023,Prince George,COMPL_RATE,11.4,19.2,Red,Red,Red,Red,TRUE
-5953023,Prince George,HTO_Y1,104,100,Green,Amber,Green,Green,FALSE
+5953023,Prince George,HTO,115.3,100,Green,Green,Green,Green,TRUE
 5953023,Prince George,UNAFF_RENT,29.1,37.8,Green,Green,Green,Green,TRUE
 5953023,Prince George,VAC,4.3,3,Green,Green,Green,Green,TRUE
 5917047,View Royal,CHN_ALL,8.2,13.4,Green,Green,Green,Green,TRUE
 5917047,View Royal,CHN_RENT,17.4,24.7,Green,Green,Green,Green,TRUE
 5917047,View Royal,COMPL_RATE,41.9,19.2,Green,Green,Green,Green,TRUE
-5917047,View Royal,HTO_Y1,262.6,100,Green,Green,Green,Green,TRUE
+5917047,View Royal,HTO,291.7,100,Green,Green,Green,Green,TRUE
 5917047,View Royal,UNAFF_RENT,34.4,37.8,Green,Green,Green,Green,TRUE
 5917047,View Royal,VAC,2.1,3,Amber,Red,Amber,Amber,FALSE
 5935029,West Kelowna,CHN_ALL,5.8,13.4,Green,Green,Green,Green,TRUE
 5935029,West Kelowna,CHN_RENT,15.5,24.7,Green,Green,Green,Green,TRUE
 5935029,West Kelowna,COMPL_RATE,15.2,19.2,Amber,Red,Amber,Amber,FALSE
-5935029,West Kelowna,HTO_Y1,114.5,100,Green,Green,Green,Green,TRUE
+5935029,West Kelowna,HTO,79.9,100,Amber,Red,Amber,Amber,FALSE
 5935029,West Kelowna,UNAFF_RENT,43.5,37.8,Red,Red,Red,Red,TRUE
 5935029,West Kelowna,VAC,5.3,3,Green,Green,Green,Green,TRUE
 5915025,Burnaby,CHN_ALL,18.8,13.4,Red,Red,Red,Red,TRUE
@@ -211,20 +211,24 @@ geo_uid,geo_name,indicator_id,latest_value,comparator_value,status,status_strict
 5915015,Richmond,CHN_ALL,20.3,13.4,Red,Red,Red,Red,TRUE
 5915015,Richmond,CHN_RENT,30.4,24.7,Red,Red,Red,Red,TRUE
 5915015,Richmond,COMPL_RATE,19.6,19.2,Green,Amber,Green,Green,FALSE
+5915015,Richmond,HTO,254.9,100,Green,Green,Green,Green,TRUE
 5915015,Richmond,UNAFF_RENT,44.5,37.8,Red,Red,Red,Red,TRUE
 5915015,Richmond,VAC,3.1,3,Green,Amber,Green,Green,FALSE
 5931006,Squamish,CHN_ALL,6.4,13.4,Green,Green,Green,Green,TRUE
 5931006,Squamish,CHN_RENT,14.3,24.7,Green,Green,Green,Green,TRUE
 5931006,Squamish,COMPL_RATE,27.5,19.2,Green,Green,Green,Green,TRUE
+5931006,Squamish,HTO,266.9,100,Green,Green,Green,Green,TRUE
 5931006,Squamish,UNAFF_RENT,37.8,37.8,Green,Amber,Green,Green,FALSE
 5931006,Squamish,VAC,0.1,3,Red,Red,Red,Red,TRUE
 5915001,Township of Langley,CHN_ALL,11.2,13.4,Green,Green,Green,Green,TRUE
 5915001,Township of Langley,CHN_RENT,24.2,24.7,Green,Amber,Green,Green,FALSE
 5915001,Township of Langley,COMPL_RATE,44.2,19.2,Green,Green,Green,Green,TRUE
+5915001,Township of Langley,HTO,153.3,100,Green,Green,Green,Green,TRUE
 5915001,Township of Langley,UNAFF_RENT,35.3,37.8,Green,Green,Green,Green,TRUE
 5915001,Township of Langley,VAC,3.9,3,Green,Green,Green,Green,TRUE
 5937014,Vernon,CHN_ALL,6.9,13.4,Green,Green,Green,Green,TRUE
 5937014,Vernon,CHN_RENT,14.8,24.7,Green,Green,Green,Green,TRUE
 5937014,Vernon,COMPL_RATE,13,19.2,Red,Red,Red,Amber,FALSE
+5937014,Vernon,HTO,169,100,Green,Green,Green,Green,TRUE
 5937014,Vernon,UNAFF_RENT,42.1,37.8,Red,Red,Red,Red,TRUE
 5937014,Vernon,VAC,3.4,3,Green,Amber,Green,Green,FALSE

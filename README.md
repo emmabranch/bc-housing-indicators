@@ -16,7 +16,8 @@ A documented housing indicator framework and performance scorecard for the 40 Br
 | Latest-value scorecard with red/amber/green status | `data/scorecard_latest.csv` |
 | Indicator framework: definition, source, frequency, comparator, status rule, and limitations for each indicator | `data/indicator_framework.csv` |
 | Data dictionary for every output file | `data/data_dictionary.csv` |
-| Housing Supply Act targets and Year 1 results, with per-row source and verification status | `data/housing_targets.csv` |
+| Housing Supply Act five-year and Year 1 targets | `data/housing_targets.csv` |
+| Housing target results by reporting year, with per-row source and verification status | `data/housing_targets_progress.csv` |
 | Data quality log | `qa/data_quality_log.md` |
 | Robustness checks: tenure inequality (rate difference and rate ratio, renters vs owners), a funnel plot of statistical significance against the BC rate, and a sensitivity analysis of the status cut-offs | `R/08_robustness.R`, `data/robust_*.csv` |
 | Quarto dashboard (overview, scorecard, map, robustness, framework, about) | `index.qmd`, rendered to `docs/` |
@@ -28,7 +29,7 @@ A documented housing indicator framework and performance scorecard for the 40 Br
 
 | ID | Indicator | Comparator |
 |---|---|---|
-| HTO_Y1 | Housing target progress: Year 1 net new units as % of Year 1 target | Target: 100% |
+| HTO | Housing target progress: cumulative net new units as % of cumulative target, latest reported year | Target: 100% |
 | COMPL_RATE | Housing completions per 1,000 households (3-year average) | Benchmark: BC rate |
 | CHN_ALL | Households in core housing need | Benchmark: BC rate |
 | CHN_RENT | Renter households in core housing need | Benchmark: BC rate |
@@ -43,7 +44,7 @@ Full definitions, status rules, and limitations are in `data/indicator_framework
 
 - **Statistics Canada**, Census of Population 2016 and 2021, Table 98-10-0259-01, *Housing indicators by tenure*, via the `cansim` R package. Statistics Canada Open Licence.
 - **CMHC Housing Market Information Portal**: Rental Market Survey and Starts and Completions Survey, via the `cmhc` R package. *Adapted from Canada Mortgage and Housing Corporation, Housing Market Information Portal, accessed November 2026. This information is reproduced and distributed on an "as is" basis with the permission of CMHC.*
-- **Housing Supply Act targets and Year 1 results**: BC Government news releases and municipal progress reports (primary), and the Storeys housing targets tracker (secondary). No machine-readable source exists, so these were compiled by hand; see below.
+- **Housing Supply Act targets and results**: municipal progress reports and news releases, the BC Government's copies of progress reports, BC Government news releases (primary), news coverage of progress reports, and the Storeys housing targets tracker (secondary). No machine-readable source exists, so the values were compiled by hand (Year 1 in November 2026; Year 2, and Group 4 Year 1, in December 2026).
 - **Boundaries**: Statistics Canada, 2021 Census cartographic boundary files (census subdivisions). Basemap: Esri World Gray Canvas.
 
 Code: MIT licence (see [`LICENSE`](LICENSE)). Data keep their original licences, listed above.
@@ -55,7 +56,7 @@ The full log is in `qa/data_quality_log.md`. Main points:
 - **Geography codes verified, not assumed.** All joins use Statistics Canada census subdivision codes, because names are not unique (for example, the City and Township of Langley). An automated name check caught 6 of 40 initially incorrect codes; all 40 were then verified against census names, household counts, and boundary-file municipality types.
 - **Output validated against published figures.** The pipeline reproduces Statistics Canada's published BC core housing need rates exactly: 14.9% (2016) and 13.4% (2021) for all households; 29.9% and 24.7% for renters.
 - **Suppressed and missing values are shown, not imputed.** Census cells marked "x" and CMHC values suppressed for reliability are left missing. Where a municipality's latest CMHC value is older than the most recent survey year, the scorecard flags it (†). Average rent change is too often suppressed to rate, so it is a supporting indicator only.
-- **Housing target values are traceable.** Each row of `data/housing_targets.csv` records its source URL and whether it was checked against a primary source. 14 of 30 Year 1 results are verified against BC Government releases or municipal progress reports, including a spot check of three Group 2 values against the municipal PDFs (all matched). A secondary source disagreed with official figures for some interim six-month results, so only full Year 1 results are used.
+- **Housing target values are traceable.** Each row of `data/housing_targets_progress.csv` records its source URL, source type, whether it comes from a primary source, and any note on how it was derived.
 - **Benchmarks are labelled honestly.** The 3% vacancy rate is an industry rule of thumb that CMHC's 2026 mid-year rental market update says does not hold across all markets; it is used as a reference, not a target.
 
 ## How to reproduce
@@ -86,7 +87,7 @@ Raw downloads are cached in `data-raw/`, which is not committed.
 
 - Census indicators are from 2021, the latest available. Incomes in 2020 included temporary pandemic benefits, which likely lowered measured need.
 - Census subdivision values should not be compared with published census metropolitan area (CMA) figures.
-- Housing target Year 1 periods differ by group (ending 2024 or 2025), and Group 4 results had not been published at the time of compilation.
+- Housing target reporting years differ by group. The latest result is Year 3 for four Group 1 municipalities, Year 2 for most others, and Year 1 for Group 4. Group 1 Year 3 reports were still being received in December 2026, and some newer reports were not found; out-of-date results are flagged.
 - CMHC completions are gross; Housing Supply Act net new units subtract demolitions, so the two do not match.
 - CMHC rental data cover purpose-built rentals only.
 
