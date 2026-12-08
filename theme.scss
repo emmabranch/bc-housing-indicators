@@ -118,3 +118,28 @@ a:focus-visible, button:focus-visible { outline: 3px solid #2340FF; outline-offs
   #quarto-dashboard-header .navbar-collapse { overflow-x: auto; scrollbar-width: thin; }
   #quarto-dashboard-header .navbar-nav { flex-wrap: nowrap; }
 }
+
+/* ---------- Shared portfolio footer (footer.html, same as the other sites) ----------
+   Copied from the brand kit's brand.scss, which this dashboard does not load. */
+.eb-footer {
+  background: #111111; color: #F3EEE3;
+  border-top: 3px solid #111111;
+  margin-top: 2rem; padding: 2.2rem 1.4rem 2.4rem;
+  font-size: 0.9rem; line-height: 1.6;
+}
+.eb-footer-inner { max-width: 1100px; margin: 0 auto; }
+.eb-footer a { color: #F3EEE3; text-decoration: underline; text-decoration-color: rgba(243, 238, 227, 0.35); text-underline-offset: 0.2em; }
+.eb-footer a:hover, .eb-footer a:focus { color: #FFD23F; text-decoration-color: #FFD23F; }
+.eb-footer-name { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; color: #FFFFFF; }
+.eb-footer-tag { margin-bottom: 1.1rem; }
+.eb-footer-heading { font-family: "Space Mono", monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+                     text-transform: uppercase; color: #FFD23F; margin-bottom: 0.4rem; }
+.eb-footer-projects { display: flex; flex-wrap: wrap; gap: 0.25rem 1.3rem; margin-bottom: 1.2rem; }
+.eb-footer-contact { display: flex; flex-wrap: wrap; gap: 0.2rem 1.3rem;
+                     border-top: 1px solid rgba(243, 238, 227, 0.2); padding-top: 0.9rem; }
+@media (max-width: 700px) {
+  .eb-footer { margin-top: 1rem; padding: 1.4rem 1.1rem 1.6rem; font-size: 0.82rem; line-height: 1.4; }
+  .eb-footer-name { font-size: 1.15rem; }
+  .eb-footer-projects { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem 1rem; }
+}
+@media print { .eb-footer { display: none; } }

@@ -1,5 +1,5 @@
 ---
-title: "BC Municipal Housing Indicators"
+title: "BC municipal housing indicators"
 resources:
   - images/favicon.png
   - images/motif.svg
@@ -21,18 +21,19 @@ format:
     include-in-header:
       text: '<link rel="icon" type="image/png" href="images/favicon.png">'
     include-after-body:
-      text: |
-        <script>
-        // Start each dashboard page at the top when switching pages
-        document.addEventListener("shown.bs.tab", function () { window.scrollTo(0, 0); });
-        // Keep the page clear of the fixed header, whose height changes on phones
-        function fitHeader() {
-          var h = document.getElementById("quarto-dashboard-header");
-          if (h) document.body.style.paddingTop = h.offsetHeight + "px";
-        }
-        window.addEventListener("load", fitHeader);
-        window.addEventListener("resize", fitHeader);
-        </script>
+      - file: footer.html
+      - text: |
+          <script>
+          // Start each dashboard page at the top when switching pages
+          document.addEventListener("shown.bs.tab", function () { window.scrollTo(0, 0); });
+          // Keep the page clear of the fixed header, whose height changes on phones
+          function fitHeader() {
+            var h = document.getElementById("quarto-dashboard-header");
+            if (h) document.body.style.paddingTop = h.offsetHeight + "px";
+          }
+          window.addEventListener("load", fitHeader);
+          window.addEventListener("resize", fitHeader);
+          </script>
     nav-buttons:
       - icon: github
         href: https://github.com/emmabranch/bc-housing-indicators
@@ -758,22 +759,7 @@ I'm Emma Branch, an epidemiologist and data analyst in British Columbia, and a P
 
 I am new to housing data; this project was a way to learn the main public sources and indicators and to show how I approach indicator definition, data quality, and performance reporting. Corrections are welcome via GitHub issues.
 
-### More projects
-
-- [REDCap starter kit](https://emmabranch.github.io/redcap-starter-kit/): a national health survey rebuilt as a REDCap project, from data dictionary to report and map
-- [BC fish stock status](https://emmabranch.github.io/bc-fish-stock-status/): an exploratory rapid assessment toolkit
-- [BC lightstation sea temperatures](https://emmabranch.github.io/bc-lightstation-qc/): quality control and the 2014 to 2016 marine heatwave
-- [BC wildfire history](https://emmabranch.github.io/bc-wildfire-bigquery/): 76 fire seasons in Google BigQuery
-- [VCH climate equity profile](https://emmabranch.github.io/vch-climate-equity-profile/): social vulnerability and green cover, by neighbourhood
-- [BC Salmon Explorer](https://emmabranch.shinyapps.io/bc-salmon-explorer/): one map of how BC's salmon are doing
-- [Ontario mining claims and caribou](https://emmabranch.github.io/ontario-claims-caribou/): caribou ranges under active mining claims
-- [Whales of the Salish Sea](https://emmabranch.github.io/salish-sea-whales/): more whales, or more watchers?
-- [Bike recall surveillance](https://emmabranch.github.io/bike-recall-surveillance/): which bike parts fail, and what is changing
-- [Gravel geometry explorer](https://emmabranch.github.io/gravel-geometry/): 25 gravel bikes compared and drawn to scale
-- [State of Scotland's Seas](https://emmabranch.github.io/scotland-seas-indicators/): an independent indicator report card for Scotland's seas
-- [Tipping the Scales](https://emmabranch.github.io/chronic-disease-sex-gaps/): sex differences in recorded chronic disease across Canada
-
-[GitHub](https://github.com/emmabranch) · [LinkedIn](https://www.linkedin.com/in/embranch/) · emma.branch@gmail.com
+More projects and contact links are in the footer.
 
 :::
 
