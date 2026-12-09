@@ -21,7 +21,7 @@ A documented housing indicator framework and performance scorecard for the 40 Br
 | Data quality log | `qa/data_quality_log.md` |
 | Robustness checks: tenure inequality (rate difference and rate ratio, renters vs owners), a funnel plot of statistical significance against the BC rate, and a sensitivity analysis of the status cut-offs | `R/08_robustness.R`, `data/robust_*.csv` |
 | Quarto dashboard (overview, scorecard, map, robustness, framework, about) | `index.qmd`, rendered to `docs/` |
-| Parameterised municipality report card (1 to 2 printable pages), rendered for all 40 municipalities | `reports/report_card.qmd`, rendered to `docs/reports/` |
+| Parameterized municipality report card (1 to 2 printable pages), rendered for all 40 municipalities | `reports/report_card.qmd`, rendered to `docs/reports/` |
 
 ## Indicators
 

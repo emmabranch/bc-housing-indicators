@@ -116,7 +116,8 @@ div(class = "hero",
       div(class = "hero-buttons",
         a(class = "btn-pill solid", href = "#scorecard", "Explore the scorecard"),
         a(class = "btn-pill ghost", href = "#map", "Open the map"),
-        a(class = "btn-pill ghost", href = "reports/vancouver.html", "Example report card"))
+        a(class = "btn-pill ghost", href = "reports/vancouver.html", "Example report card"),
+        a(class = "btn-pill ghost", href = "https://github.com/emmabranch/bc-housing-indicators", "Code on GitHub"))
     )
   ),
   div(class = "hero-note", sprintf(
@@ -393,6 +394,7 @@ The checks use the same data as the rest of the dashboard. Code: `R/08_robustnes
 
 ```{r}
 #| title: "1. Tenure inequality: core housing need, renters and owners, 2021"
+#| fig-alt: "Dumbbell chart, one row per municipality, showing the percentage of owner households and of renter households in core housing need in 2021, sorted by the renter-to-owner rate ratio. Dashed lines mark the BC rates."
 #| fig-height: 9.5
 #| fig-width: 9
 plot_gap <- g21 |>
@@ -463,6 +465,7 @@ div(class = "robust-notes",
 
 ```{r}
 #| title: "2. Statistical significance: funnel plot of core housing need, 2021"
+#| fig-alt: "Funnel plot of the percentage of households in core housing need in 2021 against the number of households assessed, for all households and for renter households. Each point is a municipality, with the BC rate as a line and bands for 95% and 99.8% control limits."
 #| fig-height: 6.5
 #| fig-width: 13
 panel_names <- c(CHN_ALL = "All households", CHN_RENT = "Renter households")
