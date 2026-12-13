@@ -1,5 +1,7 @@
 # BC Municipal Housing Indicators
 
+[![Monthly build check](https://github.com/emmabranch/bc-housing-indicators/actions/workflows/monthly-check.yml/badge.svg)](https://github.com/emmabranch/bc-housing-indicators/actions/workflows/monthly-check.yml)
+
 A documented housing indicator framework and performance scorecard for the 40 British Columbia municipalities with Housing Target Orders under the *Housing Supply Act*, with British Columbia as a benchmark. Built in R and Quarto from public data.
 
 **Live dashboard:** https://emmabranch.github.io/bc-housing-indicators/ · **Example report card:** [Vancouver](https://emmabranch.github.io/bc-housing-indicators/reports/vancouver.html) · **More projects:** [github.com/emmabranch](https://github.com/emmabranch)

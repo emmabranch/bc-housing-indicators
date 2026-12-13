@@ -1,0 +1,18 @@
+Type: Project
+Package: bchousingindicators
+Title: BC municipal housing indicators
+Version: 1.0.0
+Description: Packages needed to render the site. Used by the monthly build
+    check in .github/workflows/monthly-check.yml. The data pipeline scripts
+    in R/ may need more, and are run by hand.
+License: file LICENSE
+Imports:
+    here,
+    htmltools,
+    knitr,
+    leaflet,
+    reactable,
+    rmarkdown,
+    scales,
+    sf,
+    tidyverse
